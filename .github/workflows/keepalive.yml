@@ -1,0 +1,17 @@
+﻿name: Keep Render Awake
+
+on:
+  schedule:
+    # Every 5 minutes (GitHub Actions minimum practical interval)
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping health endpoint
+        run: |
+          curl -fsS -m 20 https://nias-academy.onrender.com/healthz -o /dev/null -w "healthz=%{http_code}\n" || true
+          curl -fsS -m 20 https://nias-academy.onrender.com/ -o /dev/null -w "home=%{http_code}\n" || true
