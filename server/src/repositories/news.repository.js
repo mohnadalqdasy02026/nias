@@ -120,10 +120,21 @@ export class NewsCategoryRepository {
     return rows[0];
   }
 
-  async update(id, { nameAr, nameEn, slug }) {
+  async update(id, data) {
+    const sets = [];
+    const args = [];
+    const push = (col, value) => {
+      args.push(value);
+      sets.push(`${col} = $${args.length}`);
+    };
+    if (data.nameAr !== undefined) push('name_ar', data.nameAr);
+    if (data.nameEn !== undefined) push('name_en', data.nameEn ?? null);
+    if (data.slug !== undefined) push('slug', data.slug);
+    if (sets.length === 0) return this.findById(id);
+    args.push(id);
     const { rowCount } = await pool.query(
-      `UPDATE news_categories SET name_ar = $1, name_en = $2, slug = $3 WHERE id = $4`,
-      [nameAr, nameEn ?? null, slug, id],
+      `UPDATE news_categories SET ${sets.join(', ')} WHERE id = $${args.length}`,
+      args,
     );
     if (rowCount === 0) return null;
     return this.findById(id);
