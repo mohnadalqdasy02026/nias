@@ -79,6 +79,7 @@ const emptyContact = {
 const IMAGE_FIELDS = [
   { key: 'logo', label: 'شعار الموقع' },
   { key: 'og_image', label: 'صورة المشاركة (OG)' },
+  { key: 'subpage_hero', label: 'صورة بانر الصفحات الداخلية (الهيرو العلوي)' },
   { key: 'program_bachelor', label: 'غلاف البكالوريوس' },
   { key: 'program_master', label: 'غلاف الماجستير' },
   { key: 'program_diploma', label: 'غلاف الدبلوم' },

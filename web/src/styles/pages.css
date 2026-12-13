@@ -2743,7 +2743,7 @@ code {
   background-color: var(--color-hero);
   background-image:
     linear-gradient(105deg, rgba(4, 26, 21, 0.95) 0%, rgba(6, 43, 36, 0.88) 50%, rgba(6, 43, 36, 0.6) 100%),
-    url('/uploads/design/site/main_1786787438_869.jpg');
+    var(--subpage-hero-image, url('/uploads/design/site/main_1786787438_869.jpg'));
   background-size: cover;
   background-position: center;
   color: #fff;

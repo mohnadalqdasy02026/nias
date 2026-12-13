@@ -74,6 +74,14 @@ function Header() {
     api.get('/public/branches').then((list) => setBranches(list ?? [])).catch(() => {});
   }, []);
 
+  // Allow admins to change the internal-pages hero banner from Site Settings.
+  useEffect(() => {
+    const img = settings?.images?.subpage_hero;
+    if (img) {
+      document.documentElement.style.setProperty('--subpage-hero-image', `url('${img}')`);
+    }
+  }, [settings?.images?.subpage_hero]);
+
   useEffect(() => {
     const onScroll = () => {
       headerRef.current?.classList.toggle('is-scrolled', window.scrollY > 8);
