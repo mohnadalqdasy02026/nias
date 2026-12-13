@@ -9,6 +9,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { createRequestLogger } from './utils/logger.js';
 import apiRoutes from './routes/index.js';
 import { tilesRouter } from './routes/tiles.js';
+import { renderIndexHtml } from './utils/ogMeta.js';
 
 export const app = express();
 
@@ -81,10 +82,11 @@ app.get('/healthz', (_req, res) => {
 
 const webDist = path.resolve(process.cwd(), 'web/dist');
 app.use(express.static(webDist));
-app.get(/^\/(?!api|uploads|healthz|tiles).*/, (_req, res, next) => {
-  res.sendFile(path.join(webDist, 'index.html'), (err) => {
-    if (err && err.code !== 'ENOENT') next(err);
-  });
+// Serve index.html with per-route OG/meta injection so shared links (WhatsApp,
+// Facebook, X, Telegram...) show the correct title/description/image instead of
+// the generic homepage preview. Falls back to the plain template on any error.
+app.get(/^\/(?!api|uploads|healthz|tiles).*/, (req, res, next) => {
+  renderIndexHtml(req, res, webDist).catch(next);
 });
 
 app.use(notFoundHandler);
