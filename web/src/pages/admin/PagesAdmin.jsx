@@ -309,7 +309,7 @@ export function PageForm() {
                 multiple
                 hidden
                 onChange={(e) => {
-                  const files = e.target.files;
+                  const files = Array.from(e.target.files || []);
                   e.target.value = '';
                   addImages(files);
                 }}
