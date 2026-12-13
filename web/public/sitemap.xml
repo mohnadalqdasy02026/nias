@@ -2,10 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nias-academy.onrender.com/</loc><priority>1.0</priority></url>
   <url><loc>https://nias-academy.onrender.com/about</loc></url>
+  <url><loc>https://nias-academy.onrender.com/dean</loc></url>
+  <url><loc>https://nias-academy.onrender.com/structure</loc></url>
+  <url><loc>https://nias-academy.onrender.com/trustees</loc></url>
+  <url><loc>https://nias-academy.onrender.com/conferences</loc></url>
   <url><loc>https://nias-academy.onrender.com/programs</loc></url>
   <url><loc>https://nias-academy.onrender.com/apply</loc></url>
   <url><loc>https://nias-academy.onrender.com/colleges</loc></url>
   <url><loc>https://nias-academy.onrender.com/news</loc></url>
+  <url><loc>https://nias-academy.onrender.com/journal</loc></url>
   <url><loc>https://nias-academy.onrender.com/training</loc></url>
   <url><loc>https://nias-academy.onrender.com/gallery</loc></url>
   <url><loc>https://nias-academy.onrender.com/downloads</loc></url>

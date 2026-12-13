@@ -103,7 +103,7 @@ export function NewsDetail() {
   const [notFound, setNotFound] = useState(false);
 
   usePageMeta(
-    item ? (item.title_ar ?? item.title_en) : 'خبر',
+    item ? (item.title_ar ?? item.title_en) : notFound ? 'الخبر غير موجود' : 'خبر',
     item?.summary_ar || item?.summary_en || '',
     { image: item?.cover_image, type: 'article' },
   );
@@ -115,7 +115,24 @@ export function NewsDetail() {
       .catch(() => setNotFound(true));
   }, [id]);
 
-  if (notFound) return <section className="section container"><p className="muted">الخبر غير موجود.</p></section>;
+  // Missing/deleted news renders the same 404 UI as the site-wide NotFound
+  // page (with its own title) instead of a bare line that looks like a
+  // soft-404 to search engines.
+  if (notFound) {
+    return (
+      <section className="section notfound-section">
+        <div className="container notfound-box">
+          <p className="notfound-code" aria-hidden="true">404</p>
+          <h1 className="section-title">الخبر غير موجود</h1>
+          <p className="muted">عذرًا، الخبر الذي تبحث عنه غير موجود أو تم حذفه.</p>
+          <div className="notfound-actions">
+            <Link to="/news" className="btn btn-primary">← العودة للأخبار</Link>
+            <Link to="/" className="btn btn-outline">العودة إلى الرئيسية</Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
   if (!item) return <section className="section container"><p>جارٍ التحميل...</p></section>;
 
   return (

@@ -136,7 +136,7 @@ function FeaturesBand({ features }) {
           {list.map((f, fi) => (
             <div key={f.title ?? f.icon ?? `item-${fi}`} className="card highlight-card">
               <span className="highlight-mark" aria-hidden="true">{f.icon ?? '✦'}</span>
-              {f.title && <h3>{f.title}</h3>}
+              {f.title && <h2>{f.title}</h2>}
               {f.text && <p>{f.text}</p>}
             </div>
           ))}

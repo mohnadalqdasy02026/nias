@@ -149,7 +149,15 @@ function Header() {
     <header className="site-header" ref={headerRef}>
       <a className="skip-link" href="#main-content">تخطى إلى المحتوى</a>
       <div className="container header-inner">
-        <Link to="/" className="brand" aria-label="المعهد الوطني للعلوم الإدارية - الرئيسية" onClick={handleBrandClick}>
+        {/* aria-label must contain the visible brand text (both names) or
+            screen readers announce an accessible name that differs from the
+            visible label (axe: label-content-name-mismatch). */}
+        <Link
+          to="/"
+          className="brand"
+          aria-label={`${general.site_name_ar ?? 'المعهد الوطني للعلوم الإدارية'} ${general.site_name_en ?? 'National Institute of Administrative Sciences'} - الرئيسية`}
+          onClick={handleBrandClick}
+        >
           <Logo src={general.logo} />
           <span className="brand-text">
             <strong>{general.site_name_ar ?? 'المعهد الوطني للعلوم الإدارية'}</strong>

@@ -638,6 +638,10 @@
   font-size: 1.1rem;
 }
 
+/* Highlight-card headings: this grid follows the H1 hero directly, so the
+   first cards must be H2 (WCAG heading-order); later grids keep H3 under
+   their own H2 section titles. */
+.highlight-card h2,
 .highlight-card h3 {
   font-size: 1.15rem;
 }
