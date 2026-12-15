@@ -252,6 +252,46 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="container">
+          <SectionHeading title={home.news_title || 'أخبار وفعاليات المعهد'} subtitle={home.news_subtitle || 'آخر المستجدات والأنشطة والفعاليات — تصفح المزيد للاطلاع على التفاصيل.'} to="/news" linkText="جميع الأخبار والفعاليات" />
+          {news.length > 0 ? (
+            <Rail label="قائمة أخبار وفعاليات المعهد" href="/news" moreLabel="عرض جميع الأخبار">
+              {news.map((item) => (
+                <article key={item.id} className="card news-card rail-card">
+                  {item.cover_image ? (
+                    <img className="news-cover" src={item.cover_image} alt={item.title_ar ?? item.title_en} loading="lazy" />
+                  ) : (
+                    <div className="news-cover news-cover--placeholder">
+                      <span className="news-cover-mark">NIAS</span>
+                      <span className="news-type-badge">{typeLabel[item.content_type] ?? 'خبر'}</span>
+                    </div>
+                  )}
+                  <div className="news-body">
+                    <div className="news-body-top">
+                      <span className={`news-type-badge news-type--${item.content_type}`}>{typeLabel[item.content_type] ?? 'خبر'}</span>
+                      {item.published_at && (
+                        <span className="news-date">{new Date(item.published_at).toLocaleDateString('ar-YE')}</span>
+                      )}
+                    </div>
+                    {item.branch_name_ar && (
+                      <Link to={`/branches/${item.branch_slug}`} className="news-branch-tag">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" /></svg>
+                        {branchTitle(item.branch_name_ar)}
+                      </Link>
+                    )}
+                    <h3>{item.title_ar ?? item.title_en}</h3>
+                    <Link to={`/news/${item.id}`} className="news-link">اقرأ المزيد ←</Link>
+                  </div>
+                </article>
+              ))}
+            </Rail>
+          ) : (
+            <p className="muted">لا توجد أخبار منشورة حاليًا.</p>
+          )}
+        </div>
+      </section>
+
       <FeaturesBand features={home.features} />
 
       <RegistrationCta general={settings?.general} home={home} />
@@ -382,46 +422,6 @@ export default function Home() {
             </Rail>
           ) : (
             <p className="muted">لا توجد برامج تدريبية نشطة حاليًا. تابع صفحة التدريب للاطلاع على المستجدات.</p>
-          )}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHeading title={home.news_title || 'أخبار وفعاليات المعهد'} subtitle={home.news_subtitle || 'آخر المستجدات والأنشطة والفعاليات — تصفح المزيد للاطلاع على التفاصيل.'} to="/news" linkText="جميع الأخبار والفعاليات" />
-          {news.length > 0 ? (
-            <Rail label="قائمة أخبار وفعاليات المعهد" href="/news" moreLabel="عرض جميع الأخبار">
-              {news.map((item) => (
-                <article key={item.id} className="card news-card rail-card">
-                  {item.cover_image ? (
-                    <img className="news-cover" src={item.cover_image} alt={item.title_ar ?? item.title_en} loading="lazy" />
-                  ) : (
-                    <div className="news-cover news-cover--placeholder">
-                      <span className="news-cover-mark">NIAS</span>
-                      <span className="news-type-badge">{typeLabel[item.content_type] ?? 'خبر'}</span>
-                    </div>
-                  )}
-                  <div className="news-body">
-                    <div className="news-body-top">
-                      <span className={`news-type-badge news-type--${item.content_type}`}>{typeLabel[item.content_type] ?? 'خبر'}</span>
-                      {item.published_at && (
-                        <span className="news-date">{new Date(item.published_at).toLocaleDateString('ar-YE')}</span>
-                      )}
-                    </div>
-                    {item.branch_name_ar && (
-                      <Link to={`/branches/${item.branch_slug}`} className="news-branch-tag">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" /></svg>
-                        {branchTitle(item.branch_name_ar)}
-                      </Link>
-                    )}
-                    <h3>{item.title_ar ?? item.title_en}</h3>
-                    <Link to={`/news/${item.id}`} className="news-link">اقرأ المزيد ←</Link>
-                  </div>
-                </article>
-              ))}
-            </Rail>
-          ) : (
-            <p className="muted">لا توجد أخبار منشورة حاليًا.</p>
           )}
         </div>
       </section>
