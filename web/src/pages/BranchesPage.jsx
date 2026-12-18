@@ -58,13 +58,12 @@ const TABS = [
 
 function TabBar({ tabs, active, onSelect }) {
   return (
-    <div className="branches-tabs" role="tablist">
+    <div className="branches-tabs" role="group">
       {tabs.map((t) => (
         <button
           key={t.key}
           type="button"
-          role="tab"
-          aria-selected={active === t.key}
+          aria-pressed={active === t.key}
           className={`programs-tab branches-tab${active === t.key ? ' programs-tab--active' : ''}`}
           onClick={() => onSelect(t.key)}
         >
@@ -409,11 +408,10 @@ export default function BranchesPage() {
                         const titles = Array.from(new Set(faculty.map((m) => m.title).filter(Boolean).map((t) => t.trim())))
                           .sort((a, b) => a.localeCompare(b, 'ar'));
                         return titles.length > 0 ? (
-                          <div className="faculty-filters" role="tablist" aria-label={`فلترة كادر ${label ?? 'الفرع'} حسب الرتبة`}>
+                          <div className="faculty-filters" role="group" aria-label={`فلترة كادر ${label ?? 'الفرع'} حسب الرتبة`}>
                             <button
                               type="button"
-                              role="tab"
-                              aria-selected={facultyFilter === 'all'}
+                              aria-pressed={facultyFilter === 'all'}
                               className={`faculty-filter${facultyFilter === 'all' ? ' faculty-filter--active' : ''}`}
                               onClick={() => setFacultyFilter('all')}
                             >
@@ -423,8 +421,7 @@ export default function BranchesPage() {
                               <button
                                 key={t}
                                 type="button"
-                                role="tab"
-                                aria-selected={facultyFilter === t}
+                                aria-pressed={facultyFilter === t}
                                 className={`faculty-filter${facultyFilter === t ? ' faculty-filter--active' : ''}`}
                                 onClick={() => setFacultyFilter(t)}
                               >

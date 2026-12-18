@@ -2,6 +2,10 @@ import { nanoid } from 'nanoid';
 import crypto from 'node:crypto';
 import { AppError } from '../utils/AppError.js';
 import { hashPassword, verifyPassword } from '../utils/password.js';
+
+// Valid bcrypt hash of a throwaway value (rounds match hashPassword): used to
+// keep failed logins for unknown accounts as slow as real ones.
+const DUMMY_HASH = '$2b$12$Ho5Pn1o6C1GyNzXyYkLb1enljvyoMrHJ9cbdHuUI3WxCCMei86NU6';
 import {
   signAccessToken,
   signRefreshToken,
@@ -28,20 +32,23 @@ export class AuthService {
   }
 
   async login({ identifier, password, userAgent, ipAddress }) {
-    assertLoginAllowed(identifier);
+    assertLoginAllowed(identifier, ipAddress);
     const user = await this.userRepo.findWithPasswordByIdentifier(identifier);
     if (!user || user.status !== 'active') {
-      recordFailedLogin(identifier);
+      // Burn the same bcrypt time as a real password check so response time
+      // does not reveal whether the account exists (user enumeration).
+      await verifyPassword(password, DUMMY_HASH);
+      recordFailedLogin(identifier, ipAddress);
       throw AppError.unauthorized('Invalid credentials');
     }
 
     const ok = await verifyPassword(password, user.password_hash);
     if (!ok) {
-      recordFailedLogin(identifier);
+      recordFailedLogin(identifier, ipAddress);
       throw AppError.unauthorized('Invalid credentials');
     }
 
-    clearFailedLogins(identifier);
+    clearFailedLogins(identifier, ipAddress);
     const { roles, permissions } = await this.userRepo.findRolesAndPermissions(user.id);
     const tokens = await this.issueTokens(user, userAgent, ipAddress);
 

@@ -9,6 +9,40 @@ const dateLabel = (value) => {
   return d.toLocaleDateString('ar', { year: 'numeric', month: 'long', day: 'numeric' });
 };
 
+// Keeps Tab focus inside an open modal (both overlays declare aria-modal),
+// moves focus in when it opens and restores it to the trigger on close.
+function useModalFocus(active, containerRef) {
+  useEffect(() => {
+    if (!active) return undefined;
+    const previous = document.activeElement;
+    const nodes = () =>
+      [...(containerRef.current?.querySelectorAll(
+        'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      ) ?? [])];
+    const onKey = (e) => {
+      if (e.key !== 'Tab') return;
+      const list = nodes();
+      if (list.length === 0) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    const timer = setTimeout(() => nodes()[0]?.focus(), 0);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('keydown', onKey);
+      previous?.focus?.();
+    };
+  }, [active, containerRef]);
+}
+
 export default function GalleryPage() {
   const [albums, setAlbums] = useState([]);
   const [items, setItems] = useState([]);
@@ -16,6 +50,11 @@ export default function GalleryPage() {
   const [loadingAlbum, setLoadingAlbum] = useState(false);
   const [lightbox, setLightbox] = useState(null);
   const [error, setError] = useState(null);
+  const viewerRef = useRef(null);
+  const lightboxRef = useRef(null);
+
+  useModalFocus(Boolean(viewer), viewerRef);
+  useModalFocus(Boolean(lightbox), lightboxRef);
 
   usePageMeta('معرض الصور', 'لقطات من فعاليات وأنشطة وفروع المعهد الوطني للعلوم الإدارية.');
 
@@ -166,7 +205,7 @@ export default function GalleryPage() {
 
       {viewer && (
         <div className="album-viewer" role="dialog" aria-modal="true" aria-label={viewer.title} onClick={() => setViewer(null)}>
-          <div className="album-viewer-panel" onClick={(e) => e.stopPropagation()}>
+          <div className="album-viewer-panel" ref={viewerRef} onClick={(e) => e.stopPropagation()}>
             <div className="album-viewer-head">
               <div>
                 <h3>{viewer.title}</h3>
@@ -202,6 +241,7 @@ export default function GalleryPage() {
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={active.title || lightbox.context} onClick={closeLightbox}>
           <div
             className="lightbox-inner"
+            ref={lightboxRef}
             onClick={(e) => e.stopPropagation()}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}

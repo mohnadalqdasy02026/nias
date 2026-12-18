@@ -60,16 +60,24 @@ export const publicLimiter = rateLimit({
 
 // ---------------------------------------------------------------
 // Account lockout guard: temporary lock after repeated failures.
-// In-memory (single instance OK): after 10 failed logins within a
-// rolling 15-minute window the account is locked with an increasing
-// cool-down. The counter resets on a successful login.
+// In-memory (single instance OK). Two scopes are tracked so that a
+// third party cannot lock a victim's account with 10 bogus tries:
+//   - IP + identifier: 10 failures -> 5 min lock (the usual case)
+//   - identifier only: 30 failures -> 15 min lock (distributed attack)
+// The counters reset on a successful login.
 // ---------------------------------------------------------------
 const WINDOW_MS = 15 * 60 * 1000;
-const MAX_FAILURES = 10;
-const BASE_LOCK_MS = 5 * 60 * 1000;
+const PAIR_MAX_FAILURES = 10;
+const ID_MAX_FAILURES = 30;
+const PAIR_LOCK_MS = 5 * 60 * 1000;
+const ID_LOCK_MS = 15 * 60 * 1000;
 const MAX_LOCK_MS = 30 * 60 * 1000;
 
-const failures = new Map(); // normalized identifier -> [timestamps]
+const failures = new Map(); // key -> [timestamps]
+
+const normalize = (identifier) => String(identifier ?? '').trim().toLowerCase();
+const pairKey = (identifier, ip) => `${ip ?? 'no-ip'}|${normalize(identifier)}`;
+const idKey = (identifier) => `id|${normalize(identifier)}`;
 
 function prune(key, now) {
   const list = failures.get(key);
@@ -79,38 +87,46 @@ function prune(key, now) {
   else failures.set(key, keep);
 }
 
-export function recordFailedLogin(identifier) {
-  const key = String(identifier ?? '').trim().toLowerCase();
-  if (!key) return 0;
+function record(key) {
+  if (!key) return;
   const now = Date.now();
   prune(key, now);
   const list = failures.get(key) ?? [];
   list.push(now);
   failures.set(key, list);
-  return list.length;
 }
 
-// Returns remaining lock ms (0 when unlocked).
-export function loginLockRemainingMs(identifier) {
-  const key = String(identifier ?? '').trim().toLowerCase();
-  if (!key) return 0;
+function lockRemaining(key, threshold, baseMs) {
   const now = Date.now();
   prune(key, now);
   const list = failures.get(key) ?? [];
-  if (list.length < MAX_FAILURES) return 0;
-  const oldest = list[list.length - MAX_FAILURES];
-  const cooldown = Math.min(MAX_LOCK_MS, BASE_LOCK_MS * Math.floor(list.length / MAX_FAILURES));
-  const remaining = oldest + cooldown - now;
-  return Math.max(0, remaining);
+  if (list.length < threshold) return 0;
+  const oldest = list[list.length - threshold];
+  const cooldown = Math.min(MAX_LOCK_MS, baseMs * Math.floor(list.length / threshold));
+  return Math.max(0, oldest + cooldown - now);
 }
 
-export function clearFailedLogins(identifier) {
-  const key = String(identifier ?? '').trim().toLowerCase();
-  if (key) failures.delete(key);
+export function recordFailedLogin(identifier, ip) {
+  record(pairKey(identifier, ip));
+  record(idKey(identifier));
+  return (failures.get(pairKey(identifier, ip)) ?? []).length;
 }
 
-export function assertLoginAllowed(identifier) {
-  const remaining = loginLockRemainingMs(identifier);
+// Returns remaining lock ms (0 when unlocked).
+export function loginLockRemainingMs(identifier, ip) {
+  return Math.max(
+    lockRemaining(pairKey(identifier, ip), PAIR_MAX_FAILURES, PAIR_LOCK_MS),
+    lockRemaining(idKey(identifier), ID_MAX_FAILURES, ID_LOCK_MS),
+  );
+}
+
+export function clearFailedLogins(identifier, ip) {
+  failures.delete(pairKey(identifier, ip));
+  failures.delete(idKey(identifier));
+}
+
+export function assertLoginAllowed(identifier, ip) {
+  const remaining = loginLockRemainingMs(identifier, ip);
   if (remaining > 0) {
     const seconds = Math.ceil(remaining / 1000);
     throw new AppError(

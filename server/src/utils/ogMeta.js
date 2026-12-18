@@ -59,27 +59,27 @@ async function lookup(pathname) {
   }
   const mProgram = pathname.match(/^\/programs\/(\d+)$/);
   if (mProgram) {
-    const r = await pool.query('SELECT name_ar, summary FROM programs WHERE id = $1 LIMIT 1', [mProgram[1]]);
+    const r = await pool.query('SELECT name_ar, description, image_url FROM academic_programs WHERE id = $1 LIMIT 1', [mProgram[1]]);
     const p = r.rows[0];
-    if (p) return { title: clean(p.name_ar, 90), desc: clean(p.summary, 200) || DEFAULT_DESC };
+    if (p) return { title: clean(p.name_ar, 90), desc: clean(p.description, 200) || DEFAULT_DESC, image: absUrl(p.image_url) };
   }
   const mCollege = pathname.match(/^\/colleges\/(\d+)$/);
   if (mCollege) {
-    const r = await pool.query('SELECT name_ar, description_ar, image FROM colleges WHERE id = $1 LIMIT 1', [mCollege[1]]);
+    const r = await pool.query('SELECT name_ar, about, image FROM colleges WHERE id = $1 LIMIT 1', [mCollege[1]]);
     const c = r.rows[0];
-    if (c) return { title: clean(c.name_ar, 90), desc: clean(c.description_ar, 200) || DEFAULT_DESC, image: absUrl(c.image) };
+    if (c) return { title: clean(c.name_ar, 90), desc: clean(c.about, 200) || DEFAULT_DESC, image: absUrl(c.image) };
   }
   const mDept = pathname.match(/^\/departments\/(\d+)$/);
   if (mDept) {
-    const r = await pool.query('SELECT name_ar, description_ar, image FROM departments WHERE id = $1 LIMIT 1', [mDept[1]]);
+    const r = await pool.query('SELECT name_ar, description, image FROM departments WHERE id = $1 LIMIT 1', [mDept[1]]);
     const d = r.rows[0];
-    if (d) return { title: clean(d.name_ar, 90), desc: clean(d.description_ar, 200) || DEFAULT_DESC, image: absUrl(d.image) };
+    if (d) return { title: clean(d.name_ar, 90), desc: clean(d.description, 200) || DEFAULT_DESC, image: absUrl(d.image) };
   }
   const mBranch = pathname.match(/^\/branches\/([a-z0-9-]+)$/);
   if (mBranch) {
-    const r = await pool.query('SELECT name_ar, description_ar, image FROM branches WHERE slug = $1 LIMIT 1', [mBranch[1]]);
+    const r = await pool.query('SELECT name_ar, address, image_url FROM institute_branches WHERE slug = $1 LIMIT 1', [mBranch[1]]);
     const b = r.rows[0];
-    if (b) return { title: `فرع ${clean(b.name_ar, 80)}`, desc: clean(b.description_ar, 200) || DEFAULT_DESC, image: absUrl(b.image) };
+    if (b) return { title: `فرع ${clean(b.name_ar, 80)}`, desc: clean(b.address, 200) || DEFAULT_DESC, image: absUrl(b.image_url) };
   }
   const mTraining = pathname.match(/^\/training\/(\d+)$/);
   if (mTraining) {

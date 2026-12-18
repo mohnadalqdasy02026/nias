@@ -160,6 +160,8 @@ export default function ProgramDetail() {
                   key={t.key}
                   type="button"
                   role="tab"
+                  id={`tab-${t.key}`}
+                  aria-controls={`panel-${t.key}`}
                   aria-selected={activeTab === t.key}
                   className={`program-detail-tab${activeTab === t.key ? ' is-active' : ''}`}
                   onClick={() => setTab(t.key)}
@@ -170,7 +172,7 @@ export default function ProgramDetail() {
             </div>
 
             {activeTab === 'overview' && (
-              <div className="card program-detail-card" role="tabpanel">
+              <div className="card program-detail-card" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" id="panel-admission" aria-labelledby="tab-admission" id="panel-outcomes" aria-labelledby="tab-outcomes" id="panel-overview" aria-labelledby="tab-overview">
                 <h2>نبذة عن البرنامج</h2>
                 <p className="program-detail-text">{program.description || 'لا يوجد وصف متاح لهذا البرنامج حاليًا.'}</p>
               </div>

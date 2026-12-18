@@ -506,11 +506,10 @@ export default function Apply() {
           <h1>{heroTitle}</h1>
           <p className="programs-hero-sub">{heroText}</p>
 
-          <div className="apply-track-switch" role="tablist" aria-label="نوع التسجيل">
+          <div className="apply-track-switch" role="group" aria-label="نوع التسجيل">
             <button
               type="button"
-              role="tab"
-              aria-selected={track === 'student'}
+              aria-pressed={track === 'student'}
               className={`programs-tab${track === 'student' ? ' programs-tab--active' : ''}`}
               onClick={() => setTrack('student')}
             >
@@ -518,8 +517,7 @@ export default function Apply() {
             </button>
             <button
               type="button"
-              role="tab"
-              aria-selected={track === 'trainee'}
+              aria-pressed={track === 'trainee'}
               className={`programs-tab${track === 'trainee' ? ' programs-tab--active' : ''}`}
               onClick={() => setTrack('trainee')}
             >

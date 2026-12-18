@@ -25,7 +25,13 @@ function getTransporter() {
 export async function sendMail({ to, subject, html, text }) {
   const message = { from: env.EMAIL_FROM, to, subject, html, text };
   if (!isConfigured()) {
-    logger.info({ message }, '[mail] SMTP not configured; email logged instead');
+    // In production never write the body (password-reset links carry a live
+    // token) - only say that the mail was not sent. Dev keeps the full log.
+    if (process.env.NODE_ENV === 'production') {
+      logger.warn({ to, subject }, '[mail] SMTP not configured; email NOT sent');
+    } else {
+      logger.info({ message }, '[mail] SMTP not configured; email logged instead');
+    }
     return { logged: true };
   }
   try {

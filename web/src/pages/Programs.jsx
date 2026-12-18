@@ -224,13 +224,12 @@ export default function Programs() {
       <section className="section">
         <div className="container">
           <div className="programs-toolbar">
-            <div className="programs-tabs" role="tablist" aria-label="تصفية حسب المستوى الدراسي">
+            <div className="programs-tabs" role="group" aria-label="تصفية حسب المستوى الدراسي">
               {tabs.map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
-                  role="tab"
-                  aria-selected={active === tab.key}
+                  aria-pressed={active === tab.key}
                   className={`programs-tab${active === tab.key ? ' programs-tab--active' : ''}`}
                   onClick={() => setActive(tab.key)}
                 >

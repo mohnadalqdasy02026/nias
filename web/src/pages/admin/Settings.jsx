@@ -429,13 +429,12 @@ export default function Settings() {
       title="إعدادات الموقع"
       subtitle="تعديل الشعار، الاسم، الألوان، ومحتوى الصفحة الرئيسية. تُطبق مباشرة على الموقع العام."
     >
-      <div className="admin-subtabs" role="tablist" aria-label="أقسام الإعدادات">
+      <div className="admin-subtabs" role="group" aria-label="أقسام الإعدادات">
         {TABS.map((t) => (
           <button
             key={t.key}
             type="button"
-            role="tab"
-            aria-selected={tab === t.key}
+            aria-pressed={tab === t.key}
             className={`admin-subtab${tab === t.key ? ' admin-subtab--active' : ''}`}
             onClick={() => { setTab(t.key); setSaved(null); setError(null); }}
           >

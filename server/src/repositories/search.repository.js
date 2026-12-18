@@ -36,18 +36,10 @@ export class SearchRepository {
 }
 
 export class StatsRepository {
-  // Real figures verified against the production database after
-  // migration 026 removed all demo seed data. DB counts win over
-  // these floors so future seeding always reflects reality.
-  static legacyBaselines = {
-    departments: 9,
-    branches: 6,
-    colleges: 4,
-    programs: 13,
-    students: 0,
-    faculty: 187,
-  };
-
+  // Figures come straight from the database. The old "legacy baseline"
+  // floors were removed: they pinned stale numbers (e.g. faculty 187 after
+  // the roster was replaced with 74) and made the home page disagree with
+  // the real listings.
   async all() {
     const counters = {};
 
@@ -56,25 +48,22 @@ export class StatsRepository {
       programs: "SELECT count(*)::int AS c FROM academic_programs WHERE status = 'active'",
       colleges: "SELECT count(*)::int AS c FROM colleges WHERE status = 'active'",
       branches: "SELECT count(*)::int AS c FROM institute_branches WHERE status = 'active'",
+      departments: "SELECT count(*)::int AS c FROM departments",
       faculty: "SELECT count(*)::int AS c FROM faculty_members WHERE status = 'active'",
       trainingCourses: "SELECT count(*)::int AS c FROM training_courses WHERE status = 'active'",
       students: "SELECT count(*)::int AS c FROM students",
       journalIssues: "SELECT count(*)::int AS c FROM journal_issues WHERE status = 'published'",
     };
 
-    // Run the counters in parallel: 8 sequential COUNT round-trips made this
+    // Run the counters in parallel: sequential COUNT round-trips made this
     // endpoint take tens of seconds on the hosted database.
     const results = await Promise.all(
       Object.entries(queries).map(async ([key, sql]) => {
         const { rows } = await pool.query(sql);
-        const dbCount = rows[0].c;
-        const baseline = StatsRepository.legacyBaselines[key];
-        return [key, baseline != null ? Math.max(dbCount, baseline) : dbCount];
+        return [key, rows[0].c];
       }),
     );
     for (const [key, value] of results) counters[key] = value;
-
-    counters.departments ??= StatsRepository.legacyBaselines.departments;
 
     const settingsRepo = new SettingsRepository();
     const overview = (await settingsRepo.getGroup('stats')) ?? {};

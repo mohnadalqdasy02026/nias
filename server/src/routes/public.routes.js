@@ -68,10 +68,10 @@ router.get('/settings', settingsController.getPublic);
 // Contact
 router.post('/contact', publicLimiter, validate(contactSchema), publicController.submitContact);
 
-// Smart assistant (AI). Uses the general API limiter (not the strict
-// public form limiter) so normal conversation isn't throttled harshly.
+// Smart assistant (AI). Each chat call can cost money, so it is capped per
+// IP by the strict public limiter like the other write endpoints.
 router.get('/assistant/status', publicController.assistantStatus);
-router.post('/assistant', validate(assistantSchema), publicController.assistantChat);
+router.post('/assistant', publicLimiter, validate(assistantSchema), publicController.assistantChat);
 
 // Training registration & tracking
 router.get('/training/register/config', trainingController.captcha);

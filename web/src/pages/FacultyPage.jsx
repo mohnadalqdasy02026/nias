@@ -48,11 +48,10 @@ export default function FacultyPage() {
           {error && <div className="alert alert-danger">{error}</div>}
           {faculty.length === 0 && !error && <p className="muted admin-empty">لم يسجَّل أعضاء هيئة تدريس بعد.</p>}
           {titles.length > 0 && (
-            <div className="faculty-filters" role="tablist" aria-label="فلترة الكادر حسب الرتبة">
+            <div className="faculty-filters" role="group" aria-label="فلترة الكادر حسب الرتبة">
               <button
                 type="button"
-                role="tab"
-                aria-selected={filter === 'all'}
+                aria-pressed={filter === 'all'}
                 className={`faculty-filter${filter === 'all' ? ' faculty-filter--active' : ''}`}
                 onClick={() => setFilter('all')}
               >
@@ -62,8 +61,7 @@ export default function FacultyPage() {
                 <button
                   key={t}
                   type="button"
-                  role="tab"
-                  aria-selected={filter === t}
+                  aria-pressed={filter === t}
                   className={`faculty-filter${filter === t ? ' faculty-filter--active' : ''}`}
                   onClick={() => setFilter(t)}
                 >
