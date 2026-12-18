@@ -45,11 +45,11 @@ export class StatsRepository {
 
     const queries = {
       news: "SELECT count(*)::int AS c FROM news WHERE status = 'published' AND deleted_at IS NULL",
-      programs: "SELECT count(*)::int AS c FROM academic_programs WHERE status = 'active'",
+      programs: "SELECT count(*)::int AS c FROM academic_programs WHERE status = 'active' AND deleted_at IS NULL",
       colleges: "SELECT count(*)::int AS c FROM colleges WHERE status = 'active'",
       branches: "SELECT count(*)::int AS c FROM institute_branches WHERE status = 'active'",
       departments: "SELECT count(*)::int AS c FROM departments",
-      faculty: "SELECT count(*)::int AS c FROM faculty_members WHERE status = 'active'",
+      faculty: "SELECT count(*)::int AS c FROM faculty_members WHERE status = 'active' AND deleted_at IS NULL",
       trainingCourses: "SELECT count(*)::int AS c FROM training_courses WHERE status = 'active'",
       students: "SELECT count(*)::int AS c FROM students",
       journalIssues: "SELECT count(*)::int AS c FROM journal_issues WHERE status = 'published'",
