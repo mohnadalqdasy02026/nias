@@ -5,6 +5,7 @@ import { usePageMeta } from '../hooks/usePageMeta.js';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
 import { branchTitle } from '../lib/branch.js';
 import { collegeHeadNoun, collegeHeadRole, collegeHeadWord } from '../lib/college.js';
+import { sanitizeHtml } from '../lib/sanitize.js';
 
 const decodeEntities = (s) =>
   s
@@ -147,7 +148,7 @@ export default function CollegeDetail() {
                       <span className="college-page-dean-role">كلمة {collegeHeadRole(college.name_ar)}</span>
                       <div
                         className="college-page-dean-message"
-                        dangerouslySetInnerHTML={{ __html: decodeEntities(college.dean_message_ar) }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(decodeEntities(college.dean_message_ar)) }}
                       />
                     </>
                   )}
@@ -157,7 +158,7 @@ export default function CollegeDetail() {
                       <div
                         className="college-page-dean-message"
                         dir="ltr"
-                        dangerouslySetInnerHTML={{ __html: decodeEntities(college.dean_message_en) }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(decodeEntities(college.dean_message_en)) }}
                       />
                     </>
                   )}

@@ -394,7 +394,7 @@ export default function PublicLayout() {
           <Outlet />
         </div>
       </main>
-      {location.pathname === '/' && <Footer />}
+      <Footer />
       <SmartAssistant />
     </>
   );

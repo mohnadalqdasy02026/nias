@@ -1,6 +1,8 @@
 import { AppError } from '../utils/AppError.js';
 import { hashPassword } from '../utils/password.js';
 
+const isAdministrator = (actor) => (actor?.roles ?? []).includes('Administrator');
+
 export class AdminUsersService {
   constructor(userRepo, rolesRepo) {
     this.userRepo = userRepo;
@@ -17,7 +19,12 @@ export class AdminUsersService {
     return user;
   }
 
-  async create(data) {
+  async create(data, actor) {
+    // Privilege-escalation guard: only a current Administrator may create
+    // another Administrator account.
+    if (data.roles?.includes('Administrator') && !isAdministrator(actor)) {
+      throw AppError.forbidden('Only an Administrator can assign the Administrator role');
+    }
     if (data.email) {
       const dupEmail = await this.userRepo.findByEmail(data.email);
       if (dupEmail) throw AppError.conflict('Email already in use');
@@ -49,9 +56,26 @@ export class AdminUsersService {
     return this.getById(userId);
   }
 
-  async update(id, data, actorId) {
+  async update(id, data, actor) {
     const existing = await this.userRepo.findById(id);
     if (!existing) throw AppError.notFound('User not found');
+    const actorId = actor?.id;
+    const targetIsAdmin = (existing.roles_list ?? []).includes('Administrator');
+
+    // Privilege-escalation guards: a non-Administrator must not be able to
+    // touch Administrator accounts (password reset / status would allow
+    // takeover), grant the Administrator role, or change their own roles.
+    if (targetIsAdmin && !isAdministrator(actor)) {
+      throw AppError.forbidden('Only an Administrator can manage Administrator accounts');
+    }
+    if (data.roles && !isAdministrator(actor)) {
+      if (data.roles.includes('Administrator')) {
+        throw AppError.forbidden('Only an Administrator can assign the Administrator role');
+      }
+      if (String(id) === String(actorId)) {
+        throw AppError.forbidden('You cannot change your own roles');
+      }
+    }
 
     if (data.email) {
       const dup = await this.userRepo.findByEmail(data.email);
@@ -116,10 +140,14 @@ export class AdminUsersService {
     }
   }
 
-  async remove(id, actorId) {
+  async remove(id, actor) {
+    const actorId = actor?.id;
     this.assertNotSelf(id, actorId, 'You cannot delete your own account');
     const user = await this.userRepo.findById(id);
     if (!user) throw AppError.notFound('User not found');
+    if (user.roles_list.includes('Administrator') && !isAdministrator(actor)) {
+      throw AppError.forbidden('Only an Administrator can manage Administrator accounts');
+    }
     if (user.roles_list.includes('Administrator')) {
       const otherAdmins = await this.userRepo.countActiveAdministrators(actorId);
       if (otherAdmins <= 0) {

@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
 import { branchTitle, isHqBranch } from '../lib/branch.js';
+import { sanitizeHtml } from '../lib/sanitize.js';
 
 const typeLabel = {
   news: 'خبر',
@@ -145,7 +146,7 @@ export function NewsDetail() {
         {item.cover_image && <img className="news-detail-cover" src={item.cover_image} alt={item.title_ar ?? item.title_en} />}
         {item.summary_ar && <p className="lead">{item.summary_ar}</p>}
         {item.body_ar || item.body_en
-          ? <div className="news-detail-body" dangerouslySetInnerHTML={{ __html: item.body_ar ?? item.body_en }} />
+          ? <div className="news-detail-body" dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.body_ar ?? item.body_en) }} />
           : null}
         <Link to="/news" className="btn btn-outline back-link">← العودة للأخبار</Link>
       </div>

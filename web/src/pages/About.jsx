@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api/client.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
 import { IntroBlock, INTRO_SLUGS, useIntroPages } from '../components/IntroBlocks.jsx';
+import { sanitizeHtml } from '../lib/sanitize.js';
 
 export default function About() {
   const [page, setPage] = useState(null);
@@ -24,7 +25,7 @@ export default function About() {
             {page.primary_image && (
               <img className="about-hero-image" src={page.primary_image} alt={page.title_ar ?? 'عن المعهد'} />
             )}
-            <div dangerouslySetInnerHTML={{ __html: page.content_ar }} />
+            <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(page.content_ar) }} />
           </article>
         ) : (
           <div className="about-content">

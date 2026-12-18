@@ -8,9 +8,9 @@ export class AdminUsersController {
 
   listUsers = asyncHandler(async (req, res) => success(res, await this.usersService.list(req.query)));
   getUser = asyncHandler(async (req, res) => success(res, await this.usersService.getById(req.params.id)));
-  createUser = asyncHandler(async (req, res) => success(res, await this.usersService.create(req.body), 201));
-  updateUser = asyncHandler(async (req, res) => success(res, await this.usersService.update(req.params.id, req.body, req.user.id)));
-  removeUser = asyncHandler(async (req, res) => success(res, await this.usersService.remove(req.params.id, req.user.id)));
+  createUser = asyncHandler(async (req, res) => success(res, await this.usersService.create(req.body, req.user), 201));
+  updateUser = asyncHandler(async (req, res) => success(res, await this.usersService.update(req.params.id, req.body, req.user)));
+  removeUser = asyncHandler(async (req, res) => success(res, await this.usersService.remove(req.params.id, req.user)));
 
   listRoles = asyncHandler(async (_req, res) => success(res, await this.rolesService.list()));
   listPermissions = asyncHandler(async (_req, res) => success(res, await this.rolesService.permissions()));
@@ -19,7 +19,7 @@ export class AdminUsersController {
   createRole = asyncHandler(async (req, res) => success(res, await this.rolesService.create(req.body), 201));
   updateRole = asyncHandler(async (req, res) => success(res, await this.rolesService.update(req.params.id, req.body)));
   upsertRolePermissions = asyncHandler(async (req, res) =>
-    success(res, await this.rolesService.upsertPermissions(req.params.id, req.body.permissions, req.user.id)),
+    success(res, await this.rolesService.upsertPermissions(req.params.id, req.body.permissions, req.user)),
   );
   removeRole = asyncHandler(async (req, res) => success(res, await this.rolesService.remove(req.params.id)));
 }

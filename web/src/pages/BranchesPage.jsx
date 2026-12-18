@@ -5,6 +5,7 @@ import { usePageMeta } from '../hooks/usePageMeta.js';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
 import { branchLabel, branchTitle, branchHeadRole, isHqBranch } from '../lib/branch.js';
 import { collegeHeadNoun, collegeHeadRole, collegeHeadWord } from '../lib/college.js';
+import { sanitizeHtml } from '../lib/sanitize.js';
 
 const typeLabel = { news: 'خبر', event: 'فعالية', activity: 'نشاط', course: 'دورة' };
 const decodeEntities = (s) =>
@@ -240,7 +241,7 @@ export default function BranchesPage() {
                         </div>
                       </div>
                       <div className="branch-dean-speech-body">
-                        <div dangerouslySetInnerHTML={{ __html: decodeEntities(branch.dean_message_ar) }} />
+                        <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(decodeEntities(branch.dean_message_ar)) }} />
                       </div>
                       {(branch.dean_name_ar || branch.dean_name_en) && (
                         <div className="branch-dean-speech-sign">
@@ -316,7 +317,7 @@ export default function BranchesPage() {
                               {college.dean_message_ar && (
                                 <div className="branch-college-dean-speech">
                                   <span>كلمة {collegeHeadRole(college.name_ar)}</span>
-                                  <div dangerouslySetInnerHTML={{ __html: decodeEntities(college.dean_message_ar) }} />
+                                  <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(decodeEntities(college.dean_message_ar)) }} />
                                 </div>
                               )}
                               {(college.vision || college.mission) && (

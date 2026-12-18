@@ -47,13 +47,23 @@ export class AdminRolesService {
     return this.rolesRepo.update(id, data);
   }
 
-  async upsertPermissions(id, codes, actorId) {
+  async upsertPermissions(id, codes, actor) {
     const role = await this.rolesRepo.findById(id);
     if (!role) throw AppError.notFound('Role not found');
     if (PROTECTED_ROLES.includes(role.name)) {
       throw AppError.badRequest('The Administrator role has fixed permissions and cannot be changed');
     }
     const uniq = [...new Set(codes)];
+
+    // Privilege-escalation guard: nobody can grant a permission they do not
+    // hold themselves (Administrator holds everything by definition).
+    if (!(actor?.roles ?? []).includes('Administrator')) {
+      const held = new Set(actor?.permissions ?? []);
+      const escalated = uniq.filter((c) => !held.has(c));
+      if (escalated.length > 0) {
+        throw AppError.forbidden(`You cannot grant permissions you do not hold: ${escalated.join(', ')}`);
+      }
+    }
     const allCodes = await this.rolesRepo.permissionCodes();
     const known = new Set(allCodes);
     const missing = uniq.filter((c) => !known.has(c));

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { useSiteSettings } from '../hooks/useSiteSettings.js';
+import { sanitizeHtml } from '../lib/sanitize.js';
 
 const QUICK_QUESTIONS = [
   { key: 'programs', label: 'البرامج الأكاديمية' },
@@ -352,7 +353,7 @@ export default function SmartAssistant() {
             {messages.map((m, i) => (
               <div key={i} className={`smart-msg smart-msg--${m.role}`}>
                 {m.role === 'bot' ? (
-                  <p className="smart-msg-text" dangerouslySetInnerHTML={{ __html: formatReply(m.text) }} />
+                  <p className="smart-msg-text" dangerouslySetInnerHTML={{ __html: sanitizeHtml(formatReply(m.text)) }} />
                 ) : (
                   <p className="smart-msg-text">{m.text}</p>
                 )}
