@@ -4117,12 +4117,6 @@ code {
   padding-inline-start: 3rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .footer-ticker-track {
-    animation: none;
-  }
-}
-
 /* Responsive */
 @media (max-width: 1200px) {
   .hero-stats {
