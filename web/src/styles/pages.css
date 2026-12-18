@@ -4092,25 +4092,35 @@ code {
 }
 
 .footer-ticker-track {
-  display: inline-block;
+  display: inline-flex;
   padding: 12px 0;
   font-size: 0.9rem;
   color: #dbe5e0;
-  animation: footer-ticker-move 25s linear infinite;
+  animation: footer-ticker-move 35s linear infinite;
   will-change: transform;
 }
 
+/* The track holds 4 identical copies; shifting it by exactly one copy (25%)
+   lands on a pixel-identical frame, giving a seamless rightward loop
+   (rightward = reading order in RTL). */
 @keyframes footer-ticker-move {
   from {
-    transform: translateX(-100%);
+    transform: translateX(0);
   }
   to {
-    transform: translateX(100%);
+    transform: translateX(25%);
   }
 }
 
 .footer-ticker-track span {
   font-weight: 600;
+  padding-inline-start: 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-ticker-track {
+    animation: none;
+  }
 }
 
 /* Responsive */

@@ -324,9 +324,16 @@ function Footer() {
           </div>
         </div>
       </div>
+      {/* Seamless marquee: the credit line is repeated 4x and the track moves
+          exactly one copy per cycle, so the loop has no jump or blank gap. */}
       <div className="footer-ticker" aria-hidden="true">
         <div className="footer-ticker-track">
-          <span>{contact.footer_credits || 'حلول كود — مصمم ومطور الموقع  •  جميع الحقوق محفوظة للمعهد الوطني للعلوم الإدارية'}</span>
+          {[0, 1, 2, 3].map((i) => (
+            <span key={i}>
+              {contact.footer_credits ||
+                'حلول كود — مصمم ومطور الموقع  •  جميع الحقوق محفوظة للمعهد الوطني للعلوم الإدارية'}
+            </span>
+          ))}
         </div>
       </div>
       <div className="footer-bottom">
