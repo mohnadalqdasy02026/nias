@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../contexts/auth.jsx';
 import { ADMIN_NAV } from '../lib/adminNav.js';
@@ -88,7 +88,7 @@ export default function AdminLayout() {
             <span className="admin-user-roles">{(user?.roles ?? []).join('، ')}</span>
           </div>
           <div className="admin-topbar-actions">
-            <Link to="/" className="btn btn-outline btn-sm">الموقع العام</Link>
+            <a href="/" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">الموقع العام</a>
             <button type="button" onClick={handleLogout} className="btn btn-sm btn-logout">خروج</button>
           </div>
         </header>

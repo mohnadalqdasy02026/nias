@@ -62,12 +62,17 @@ export class StatsRepository {
       journalIssues: "SELECT count(*)::int AS c FROM journal_issues WHERE status = 'published'",
     };
 
-    for (const [key, sql] of Object.entries(queries)) {
-      const { rows } = await pool.query(sql);
-      const dbCount = rows[0].c;
-      const baseline = StatsRepository.legacyBaselines[key];
-      counters[key] = baseline != null ? Math.max(dbCount, baseline) : dbCount;
-    }
+    // Run the counters in parallel: 8 sequential COUNT round-trips made this
+    // endpoint take tens of seconds on the hosted database.
+    const results = await Promise.all(
+      Object.entries(queries).map(async ([key, sql]) => {
+        const { rows } = await pool.query(sql);
+        const dbCount = rows[0].c;
+        const baseline = StatsRepository.legacyBaselines[key];
+        return [key, baseline != null ? Math.max(dbCount, baseline) : dbCount];
+      }),
+    );
+    for (const [key, value] of results) counters[key] = value;
 
     counters.departments ??= StatsRepository.legacyBaselines.departments;
 

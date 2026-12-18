@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { Fragment, useEffect, useState, useCallback } from 'react';
 import { api } from '../../api/client.js';
 import Can from '../../components/admin/Can.jsx';
 
@@ -11,6 +11,7 @@ export default function ContactMessages() {
   const [filter, setFilter] = useState('');
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(null);
+  const [expanded, setExpanded] = useState(null);
   const perPage = 20;
 
   const load = useCallback(async (status = filter, p = page) => {
@@ -91,13 +92,17 @@ export default function ContactMessages() {
           </thead>
           <tbody>
             {items.map((m) => (
-              <tr key={m.id}>
+              <Fragment key={m.id}>
+              <tr>
                 <td data-label="الاسم">{m.name}</td>
                 <td data-label="البريد" dir="ltr">{m.email}</td>
                 <td data-label="الموضوع">{m.subject ?? m.message.slice(0, 40)}</td>
                 <td data-label="الحالة"><span className={`badge-msg badge-${m.status}`}>{statusLabel[m.status]}</span></td>
                 <td data-label="التاريخ">{new Date(m.created_at).toLocaleString('ar-YE')}</td>
                 <td data-label="إجراءات" className="table-actions">
+                  <button type="button" className="btn btn-sm btn-soft" aria-expanded={expanded === m.id} onClick={() => setExpanded(expanded === m.id ? null : m.id)}>
+                    {expanded === m.id ? 'إخفاء' : 'عرض الرسالة'}
+                  </button>
                   <Can perm="contact_messages.update">
                     {m.status !== 'read' && (
                       <button type="button" className="btn btn-sm btn-soft" disabled={busy === m.id} onClick={() => handleStatus(m.id, 'read')}>مقروءة</button>
@@ -111,6 +116,21 @@ export default function ContactMessages() {
                   </Can>
                 </td>
               </tr>
+              {expanded === m.id && (
+                <tr>
+                  <td colSpan={6}>
+                    <div className="msg-detail">
+                      <div className="msg-detail-meta">
+                        <span><strong>الموضوع:</strong> {m.subject || '—'}</span>
+                        {m.phone && <span dir="ltr"><strong>الهاتف:</strong> {m.phone}</span>}
+                        <span dir="ltr">{m.email}</span>
+                      </div>
+                      <p className="msg-detail-body">{m.message}</p>
+                    </div>
+                  </td>
+                </tr>
+              )}
+              </Fragment>
             ))}
           </tbody>
         </table>

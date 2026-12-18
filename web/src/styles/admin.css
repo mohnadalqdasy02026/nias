@@ -2094,3 +2094,25 @@
     height: 180px;
   }
 }
+
+/* Expanded contact message */
+.msg-detail {
+  background: #f8faf9;
+  border: 1px solid #e3eae7;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 4px 0;
+}
+.msg-detail-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: #5b6b67;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.msg-detail-body {
+  margin: 0;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}

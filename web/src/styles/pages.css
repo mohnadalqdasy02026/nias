@@ -315,7 +315,7 @@
   font-weight: 700;
   color: var(--color-accent);
   margin-bottom: 20px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0; /* was 0.02em - breaks Arabic letter joining */
   background: rgba(4, 22, 18, 0.72);
   padding: 8px 14px;
   border-radius: 999px;
@@ -1265,7 +1265,7 @@
   font-weight: 700;
   color: var(--color-accent);
   margin-bottom: 16px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0; /* was 0.02em - breaks Arabic letter joining */
 }
 
 .programs-hero-eyebrow::before {
@@ -3240,7 +3240,7 @@ code {
   color: var(--color-primary-dark);
   font-weight: 700;
   font-size: 0.92rem;
-  letter-spacing: 0.4px;
+  letter-spacing: 0; /* was 0.4px - breaks Arabic letter joining */
 }
 
 .branch-dean-name {
@@ -3923,7 +3923,7 @@ code {
 }
 
 .branch-page-badge--hq {
-  color: #fff;
+  color: #23190a;
   background: var(--color-accent);
 }
 
@@ -4718,7 +4718,7 @@ button,
   color: #eafff8;
   font-size: 0.82rem;
   font-weight: 800;
-  letter-spacing: 0.3px;
+  letter-spacing: 0; /* was 0.3px - breaks Arabic letter joining */
 }
 
 .department-page-hero h1 {
@@ -5544,7 +5544,7 @@ button,
   font-size: 0.78rem;
   font-weight: 800;
   color: var(--color-accent-dark, #a8861f);
-  letter-spacing: 0.2px;
+  letter-spacing: 0; /* was 0.2px - breaks Arabic letter joining */
   margin-bottom: 2px;
 }
 
@@ -7106,7 +7106,7 @@ button,
 }
 
 .gallery-album-date {
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -7670,7 +7670,7 @@ button,
   font-size: 0.7rem;
   font-weight: 800;
   color: var(--color-text-muted, #5c6b66);
-  letter-spacing: 0.05em;
+  letter-spacing: 0; /* was 0.05em - breaks Arabic letter joining */
 }
 
 .nav-drop-ext {
@@ -7819,4 +7819,17 @@ button,
 .about-content .muted strong {
   color: var(--color-text);
   font-weight: 600;
+}
+
+/* Very narrow phones (320px): the institute name must wrap instead of
+   pushing the menu button off-screen. */
+@media (max-width: 360px) {
+  .brand-text strong {
+    white-space: normal;
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+  .brand-text small {
+    display: none;
+  }
 }

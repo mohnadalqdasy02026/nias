@@ -129,12 +129,12 @@ export class TrainingService {
 
     // 2) Course must exist (open + capacity enforced atomically at insert)
     const course = await this.repo.getCourse(course_id);
-    if (!course) throw AppError.badRequest('Course does not exist');
+    if (!course) throw AppError.badRequest('الدورة التدريبية غير موجودة.');
     if (course.status !== 'active') throw AppError.badRequest('التسجيل في هذا البرنامج غير متاح حاليًا.');
 
     // 3) Branch must exist (FK guard -> friendly 400 instead of a raw 500)
     if (!(await this.repo.getBranch(branch_id))) {
-      throw AppError.badRequest('Branch does not exist');
+      throw AppError.badRequest('الفرع غير موجود.');
     }
 
     // 4) Find or create the trainee (by normalized phone)
@@ -153,7 +153,7 @@ export class TrainingService {
     // 5) Duplicate active enrollment guard (also enforced by partial unique index)
     const existing = await this.repo.findActiveEnrollment(trainee.id, course_id);
     if (existing) {
-      throw AppError.conflict('You already have an active enrollment for this course');
+      throw AppError.conflict('لديك تسجيل نشط مسبق في هذه الدورة.');
     }
 
     // 6) Atomic capacity + insert under a locked read of the course row

@@ -64,9 +64,15 @@ export default function SearchResults() {
               {results.map((r) => (
                 <article key={`${r.type}-${r.id}`} className="card search-result">
                   <span className={`news-type-badge search-result-type`}>{TYPE_LABEL[r.type] ?? r.type}</span>
-                  <Link to={`${TYPE_PATH[r.type] ?? '/'}${r.id}`} className="search-result-link">
-                    {r.title}
-                  </Link>
+                  {r.type === 'page' ? (
+                    // Static pages have no generic /pages/:id route - showing
+                    // the title without a link avoids a guaranteed 404.
+                    <span className="search-result-link">{r.title}</span>
+                  ) : (
+                    <Link to={`${TYPE_PATH[r.type] ?? '/'}${r.id}`} className="search-result-link">
+                      {r.title}
+                    </Link>
+                  )}
                   {r.snippet && <p className="search-result-snippet">{r.snippet}</p>}
                   {r.meta?.publishedAt && (
                     <span className="muted meta-date">{new Date(r.meta.publishedAt).toLocaleDateString('ar-YE')}</span>

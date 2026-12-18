@@ -56,9 +56,11 @@ export function NewsCard({ item, linkPrefix = '/news' }) {
 export function NewsList() {
   const [news, setNews] = useState([]);
   const [total, setTotal] = useState(0);
-  const [page, setPage] = useState(1);
   const perPage = 9;
-  const [, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  // Page lives in the URL (?page=2) so links, reloads and back/forward keep it.
+  const page = Math.max(1, parseInt(searchParams.get('page') ?? '1', 10) || 1);
+  const goToPage = (next) => setSearchParams(next > 1 ? { page: next } : {}, { replace: true });
 
   usePageMeta('الأخبار والفعاليات', 'مستجدات وأنشطة وفعاليات المعهد الوطني للعلوم الإدارية.');
 
@@ -67,11 +69,7 @@ export function NewsList() {
       setTotal(all.length);
       setNews(all.slice(0, page * perPage));
     }).catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    setSearchParams(page > 1 ? { page } : {}, { replace: true });
-  }, [page, setSearchParams]);
+  }, [page]);
 
   const totalPages = Math.max(1, Math.ceil(total / perPage));
 
@@ -88,9 +86,9 @@ export function NewsList() {
         </div>
         {total > perPage && (
           <div className="admin-pagination">
-            <button type="button" className="btn btn-sm btn-soft" disabled={page === 1} onClick={() => setPage((p) => Math.max(1, p - 1))}>السابق</button>
+            <button type="button" className="btn btn-sm btn-soft" disabled={page === 1} onClick={() => goToPage(page - 1)}>السابق</button>
             <span>صفحة {page} من {totalPages}</span>
-            <button type="button" className="btn btn-sm btn-soft" disabled={page >= totalPages} onClick={() => setPage((p) => Math.min(totalPages, p + 1))}>التالي</button>
+            <button type="button" className="btn btn-sm btn-soft" disabled={page >= totalPages} onClick={() => goToPage(page + 1)}>التالي</button>
           </div>
         )}
       </div>

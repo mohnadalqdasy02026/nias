@@ -1,7 +1,7 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/auth.jsx';
 import PublicLayout from './layouts/PublicLayout.jsx';
-import AdminLayout from './layouts/AdminLayout.jsx';
 import ProtectedRoute from './components/admin/ProtectedRoute.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import Home from './pages/Home.jsx';
@@ -27,29 +27,48 @@ import CollegesList from './pages/CollegesList.jsx';
 import DepartmentDetail from './pages/DepartmentDetail.jsx';
 import BranchesPage from './pages/BranchesPage.jsx';
 import Login from './pages/Login.jsx';
-import AdminDashboard from './pages/admin/Dashboard.jsx';
-import AdminSettings from './pages/admin/Settings.jsx';
-import AdminNews, { NewsForm } from './pages/admin/NewsAdmin.jsx';
-import AdminPages, { PageForm } from './pages/admin/PagesAdmin.jsx';
-import AdminTrainingCourses, { CourseForm } from './pages/admin/TrainingCourses.jsx';
-import AdminTrainingEnrollments from './pages/admin/TrainingEnrollments.jsx';
-import ProgramsAdmin, { ProgramForm } from './pages/admin/ProgramsAdmin.jsx';
-import UsersAdmin, { UserForm } from './pages/admin/UsersAdmin.jsx';
-import RolesAdmin, { RoleForm } from './pages/admin/RolesAdmin.jsx';
-import ContactMessages from './pages/admin/ContactMessages.jsx';
-import BranchesAdmin, { BranchForm } from './pages/admin/BranchesAdmin.jsx';
-import CollegesAdmin, { CollegeForm } from './pages/admin/CollegesAdmin.jsx';
-import GalleryAdmin, { AlbumForm, AlbumImages } from './pages/admin/GalleryAdmin.jsx';
-import DownloadsAdmin, { DownloadForm } from './pages/admin/DownloadsAdmin.jsx';
-import JournalAdmin, { JournalForm } from './pages/admin/JournalAdmin.jsx';
-import DepartmentsAdmin, { DepartmentForm } from './pages/admin/DepartmentsAdmin.jsx';
-import FacultyAdmin, { FacultyForm } from './pages/admin/FacultyAdmin.jsx';
+// Admin screens are code-split so their code (and Leaflet) never ships in the
+// public bundle. Named exports are wrapped into default exports for lazy().
+const pick = (loader, name) => () => loader().then((m) => ({ default: m[name] }));
+const AdminLayout = lazy(() => import('./layouts/AdminLayout.jsx'));
+const AdminDashboard = lazy(() => import('./pages/admin/Dashboard.jsx'));
+const AdminSettings = lazy(() => import('./pages/admin/Settings.jsx'));
+const AdminNews = lazy(() => import('./pages/admin/NewsAdmin.jsx'));
+const NewsForm = lazy(pick(() => import('./pages/admin/NewsAdmin.jsx'), 'NewsForm'));
+const AdminPages = lazy(() => import('./pages/admin/PagesAdmin.jsx'));
+const PageForm = lazy(pick(() => import('./pages/admin/PagesAdmin.jsx'), 'PageForm'));
+const AdminTrainingCourses = lazy(() => import('./pages/admin/TrainingCourses.jsx'));
+const CourseForm = lazy(pick(() => import('./pages/admin/TrainingCourses.jsx'), 'CourseForm'));
+const AdminTrainingEnrollments = lazy(() => import('./pages/admin/TrainingEnrollments.jsx'));
+const ProgramsAdmin = lazy(() => import('./pages/admin/ProgramsAdmin.jsx'));
+const ProgramForm = lazy(pick(() => import('./pages/admin/ProgramsAdmin.jsx'), 'ProgramForm'));
+const UsersAdmin = lazy(() => import('./pages/admin/UsersAdmin.jsx'));
+const UserForm = lazy(pick(() => import('./pages/admin/UsersAdmin.jsx'), 'UserForm'));
+const RolesAdmin = lazy(() => import('./pages/admin/RolesAdmin.jsx'));
+const RoleForm = lazy(pick(() => import('./pages/admin/RolesAdmin.jsx'), 'RoleForm'));
+const ContactMessages = lazy(() => import('./pages/admin/ContactMessages.jsx'));
+const BranchesAdmin = lazy(() => import('./pages/admin/BranchesAdmin.jsx'));
+const BranchForm = lazy(pick(() => import('./pages/admin/BranchesAdmin.jsx'), 'BranchForm'));
+const CollegesAdmin = lazy(() => import('./pages/admin/CollegesAdmin.jsx'));
+const CollegeForm = lazy(pick(() => import('./pages/admin/CollegesAdmin.jsx'), 'CollegeForm'));
+const GalleryAdmin = lazy(() => import('./pages/admin/GalleryAdmin.jsx'));
+const AlbumForm = lazy(pick(() => import('./pages/admin/GalleryAdmin.jsx'), 'AlbumForm'));
+const AlbumImages = lazy(pick(() => import('./pages/admin/GalleryAdmin.jsx'), 'AlbumImages'));
+const DownloadsAdmin = lazy(() => import('./pages/admin/DownloadsAdmin.jsx'));
+const DownloadForm = lazy(pick(() => import('./pages/admin/DownloadsAdmin.jsx'), 'DownloadForm'));
+const JournalAdmin = lazy(() => import('./pages/admin/JournalAdmin.jsx'));
+const JournalForm = lazy(pick(() => import('./pages/admin/JournalAdmin.jsx'), 'JournalForm'));
+const DepartmentsAdmin = lazy(() => import('./pages/admin/DepartmentsAdmin.jsx'));
+const DepartmentForm = lazy(pick(() => import('./pages/admin/DepartmentsAdmin.jsx'), 'DepartmentForm'));
+const FacultyAdmin = lazy(() => import('./pages/admin/FacultyAdmin.jsx'));
+const FacultyForm = lazy(pick(() => import('./pages/admin/FacultyAdmin.jsx'), 'FacultyForm'));
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <ErrorBoundary>
+          <Suspense fallback={<div className="admin-loading">جارٍ التحميل…</div>}>
           <Routes>
             <Route element={<PublicLayout />}>
               <Route index element={<Home />} />
@@ -535,6 +554,7 @@ export default function App() {
             />
           </Route>
         </Routes>
+          </Suspense>
         </ErrorBoundary>
       </BrowserRouter>
     </AuthProvider>

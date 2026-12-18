@@ -192,6 +192,36 @@ export default function MapPicker({ open, initial = {}, onConfirm, onClose }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
+  // Modal keyboard behavior: Escape closes, and Tab focus stays inside the
+  // dialog while it is open (it declares aria-modal). Hooks must run before
+  // the early return below.
+  const dialogRef = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        onClose?.();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const nodes = dialogRef.current?.querySelectorAll(
+        'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      if (!nodes || nodes.length === 0) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const confirm = () => {
@@ -202,6 +232,7 @@ export default function MapPicker({ open, initial = {}, onConfirm, onClose }) {
   return (
     <div className="map-picker-overlay" role="presentation" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="map-picker"
         role="dialog"
         aria-modal="true"
