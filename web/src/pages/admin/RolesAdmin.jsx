@@ -246,12 +246,12 @@ export function RoleForm() {
         <AdminFormSection title="بيانات الدور">
           <div className="form-grid">
             <div className="form-field">
-              <label>اسم الدور *</label>
-              <input value={form.name} dir="ltr" disabled={isProtected} required onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              <label htmlFor="af-rolesadmin-1">اسم الدور *</label>
+              <input id="af-rolesadmin-1" value={form.name} dir="ltr" disabled={isProtected} required onChange={(e) => setForm({ ...form, name: e.target.value })} />
             </div>
             <div className="form-field">
-              <label>الوصف</label>
-              <input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+              <label htmlFor="af-rolesadmin-2">الوصف</label>
+              <input id="af-rolesadmin-2" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             </div>
             <div className="form-field form-field--full">
               <label>عدد الصلاحيات المحددة: {selectedCodes.length}</label>

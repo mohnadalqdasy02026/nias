@@ -423,7 +423,7 @@ function TraineeRegisterAndTrack({ preselectedCourseId }) {
         )}
 
         {trackResult && (
-          <div className="apply-note" style={{ marginTop: 12 }}>
+          <div className="apply-note" role="status" aria-live="polite" style={{ marginTop: 12 }}>
             <div>
               <h3 style={{ marginTop: 0 }}>نتيجة المتابعة</h3>
               <ul className="content-list" style={{ margin: 0 }}>

@@ -214,23 +214,23 @@ export function CollegeForm() {
         <AdminFormSection title="البيانات الأساسية">
           <div className="form-grid">
             <div className="form-field">
-              <label>اسم الكلية (عربي) *</label>
-              <input value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
+              <label htmlFor="af-collegesadmin-1">اسم الكلية (عربي) *</label>
+              <input id="af-collegesadmin-1" value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>اسم الكلية (إنجليزي)</label>
-              <input value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
+              <label htmlFor="af-collegesadmin-2">اسم الكلية (إنجليزي)</label>
+              <input id="af-collegesadmin-2" value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>الفرع</label>
-              <select value={form.branch_id ?? ''} onChange={(e) => setForm({ ...form, branch_id: e.target.value })}>
+              <label htmlFor="af-collegesadmin-3">الفرع</label>
+              <select id="af-collegesadmin-3" value={form.branch_id ?? ''} onChange={(e) => setForm({ ...form, branch_id: e.target.value })}>
                 <option value="">غير محدد</option>
                 {branches.map((b) => <option key={b.id} value={b.id}>{b.name_ar}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>الحالة</label>
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <label htmlFor="af-collegesadmin-4">الحالة</label>
+              <select id="af-collegesadmin-4" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 <option value="active">نشطة</option>
                 <option value="inactive">متوقفة</option>
               </select>

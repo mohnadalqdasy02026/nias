@@ -99,12 +99,13 @@ const TABS = [
 ];
 
 function field(name, value, onChange, label, as = 'input', dir, rows) {
+  const id = `set-${name}`;
   return (
     <div className="form-field">
-      <label>{label}</label>
+      <label htmlFor={id}>{label}</label>
       {as === 'textarea'
-        ? <textarea rows={rows ?? 3} dir={dir} value={value ?? ''} onChange={(e) => onChange(name, e.target.value)} />
-        : <input dir={dir} value={value ?? ''} onChange={(e) => onChange(name, e.target.value)} />}
+        ? <textarea id={id} rows={rows ?? 3} dir={dir} value={value ?? ''} onChange={(e) => onChange(name, e.target.value)} />
+        : <input id={id} dir={dir} value={value ?? ''} onChange={(e) => onChange(name, e.target.value)} />}
     </div>
   );
 }

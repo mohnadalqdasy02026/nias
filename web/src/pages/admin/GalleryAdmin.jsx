@@ -176,20 +176,20 @@ export function AlbumForm() {
         <AdminFormSection title="البيانات الأساسية">
           <div className="form-grid">
             <div className="form-field">
-              <label>عنوان الفعالية *</label>
-              <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
+              <label htmlFor="af-galleryadmin-1">عنوان الفعالية *</label>
+              <input id="af-galleryadmin-1" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>تاريخ الفعالية</label>
-              <input type="date" value={form.event_date} onChange={(e) => setForm({ ...form, event_date: e.target.value })} />
+              <label htmlFor="af-galleryadmin-2">تاريخ الفعالية</label>
+              <input id="af-galleryadmin-2" type="date" value={form.event_date} onChange={(e) => setForm({ ...form, event_date: e.target.value })} />
             </div>
             <div className="form-field">
-              <label>الترتيب</label>
-              <input type="number" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: e.target.value })} />
+              <label htmlFor="af-galleryadmin-3">الترتيب</label>
+              <input id="af-galleryadmin-3" type="number" value={form.sort_order} onChange={(e) => setForm({ ...form, sort_order: e.target.value })} />
             </div>
             <div className="form-field">
-              <label>الحالة</label>
-              <select value={form.is_published ? '1' : '0'} onChange={(e) => setForm({ ...form, is_published: e.target.value === '1' })}>
+              <label htmlFor="af-galleryadmin-4">الحالة</label>
+              <select id="af-galleryadmin-4" value={form.is_published ? '1' : '0'} onChange={(e) => setForm({ ...form, is_published: e.target.value === '1' })}>
                 <option value="1">منشور</option>
                 <option value="0">مخفي</option>
               </select>

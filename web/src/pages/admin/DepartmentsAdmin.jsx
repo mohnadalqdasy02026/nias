@@ -191,19 +191,19 @@ export function DepartmentForm() {
         <AdminFormSection title="بيانات القسم">
           <div className="form-grid">
             <div className="form-field">
-              <label>الكلية *</label>
-              <select value={form.college_id} onChange={(e) => setForm({ ...form, college_id: e.target.value })} required>
+              <label htmlFor="af-departmentsadmin-1">الكلية *</label>
+              <select id="af-departmentsadmin-1" value={form.college_id} onChange={(e) => setForm({ ...form, college_id: e.target.value })} required>
                 <option value="">اختر الكلية</option>
                 {colleges.map((c) => <option key={c.id} value={c.id}>{c.name_ar}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>الاسم بالعربية *</label>
-              <input value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
+              <label htmlFor="af-departmentsadmin-2">الاسم بالعربية *</label>
+              <input id="af-departmentsadmin-2" value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>الاسم بالإنجليزية</label>
-              <input value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
+              <label htmlFor="af-departmentsadmin-3">الاسم بالإنجليزية</label>
+              <input id="af-departmentsadmin-3" value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field form-field--full">
               <label>وصف القسم</label>
@@ -227,12 +227,12 @@ export function DepartmentForm() {
         <AdminFormSection title="رئيس القسم">
           <div className="form-grid">
             <div className="form-field">
-              <label>اسم رئيس القسم</label>
-              <input value={form.head_name_ar} onChange={(e) => setForm({ ...form, head_name_ar: e.target.value })} />
+              <label htmlFor="af-departmentsadmin-4">اسم رئيس القسم</label>
+              <input id="af-departmentsadmin-4" value={form.head_name_ar} onChange={(e) => setForm({ ...form, head_name_ar: e.target.value })} />
             </div>
             <div className="form-field">
-              <label>الرتبة الأكاديمية</label>
-              <input value={form.head_title} onChange={(e) => setForm({ ...form, head_title: e.target.value })} placeholder="مثال: أستاذ مساعد" />
+              <label htmlFor="af-departmentsadmin-5">الرتبة الأكاديمية</label>
+              <input id="af-departmentsadmin-5" value={form.head_title} onChange={(e) => setForm({ ...form, head_title: e.target.value })} placeholder="مثال: أستاذ مساعد" />
             </div>
             <ImageField
               label="صورة رئيس القسم"

@@ -229,23 +229,23 @@ export function CourseForm() {
               <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>الفرع *</label>
-              <select value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })} required>
+              <label htmlFor="af-trainingcourses-1">الفرع *</label>
+              <select id="af-trainingcourses-1" value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })} required>
                 <option value="">اختر الفرع</option>
                 {branches.map((b) => <option key={b.id} value={b.id}>{branchLabel(b.name_ar) ?? b.name_ar}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>التصنيف</label>
-              <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+              <label htmlFor="af-trainingcourses-2">التصنيف</label>
+              <select id="af-trainingcourses-2" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
                 {Object.entries(TRAINING_CATEGORY_LABELS).map(([key, label]) => (
                   <option key={key} value={key}>{label}</option>
                 ))}
               </select>
             </div>
             <div className="form-field">
-              <label>الحالة</label>
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <label htmlFor="af-trainingcourses-3">الحالة</label>
+              <select id="af-trainingcourses-3" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 <option value="active">نشط (متاح للتسجيل)</option>
                 <option value="inactive">غير نشط</option>
               </select>
@@ -255,12 +255,12 @@ export function CourseForm() {
               <textarea rows={3} value={form.description ?? ''} onChange={(e) => setForm({ ...form, description: e.target.value })} />
             </div>
             <div className="form-field">
-              <label>المدرب</label>
-              <input value={form.trainer ?? ''} onChange={(e) => setForm({ ...form, trainer: e.target.value })} />
+              <label htmlFor="af-trainingcourses-4">المدرب</label>
+              <input id="af-trainingcourses-4" value={form.trainer ?? ''} onChange={(e) => setForm({ ...form, trainer: e.target.value })} />
             </div>
             <div className="form-field">
-              <label>الموقع</label>
-              <input value={form.location ?? ''} onChange={(e) => setForm({ ...form, location: e.target.value })} />
+              <label htmlFor="af-trainingcourses-5">الموقع</label>
+              <input id="af-trainingcourses-5" value={form.location ?? ''} onChange={(e) => setForm({ ...form, location: e.target.value })} />
             </div>
           </div>
         </AdminFormSection>
@@ -268,20 +268,20 @@ export function CourseForm() {
         <AdminFormSection title="التواريخ والتسجيل">
           <div className="form-grid">
             <div className="form-field">
-              <label>تاريخ البداية</label>
-              <input type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} dir="ltr" />
+              <label htmlFor="af-trainingcourses-6">تاريخ البداية</label>
+              <input id="af-trainingcourses-6" type="date" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>تاريخ النهاية</label>
-              <input type="date" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} dir="ltr" />
+              <label htmlFor="af-trainingcourses-7">تاريخ النهاية</label>
+              <input id="af-trainingcourses-7" type="date" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>الرسوم</label>
-              <input type="number" min="0" value={form.fees} onChange={(e) => setForm({ ...form, fees: e.target.value })} dir="ltr" />
+              <label htmlFor="af-trainingcourses-8">الرسوم</label>
+              <input id="af-trainingcourses-8" type="number" min="0" value={form.fees} onChange={(e) => setForm({ ...form, fees: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>المقاعد (capacity)</label>
-              <input type="number" min="1" value={form.capacity} onChange={(e) => setForm({ ...form, capacity: e.target.value })} dir="ltr" />
+              <label htmlFor="af-trainingcourses-9">المقاعد (capacity)</label>
+              <input id="af-trainingcourses-9" type="number" min="1" value={form.capacity} onChange={(e) => setForm({ ...form, capacity: e.target.value })} dir="ltr" />
             </div>
             <ImageField
               label="صورة الدورة"

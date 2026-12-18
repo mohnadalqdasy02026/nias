@@ -57,7 +57,7 @@ export default function SearchResults() {
         )}
         {!loading && !error && q.length >= 2 && (
           <>
-            <p className="muted">
+            <p className="muted" role="status" aria-live="polite">
               {results.length === 0 ? 'لا توجد نتائج مطابقة.' : `عدد النتائج: ${results.length}`}
             </p>
             <div className="search-results">

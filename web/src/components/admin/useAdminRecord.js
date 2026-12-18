@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../../api/client.js';
 
 /**
@@ -13,6 +14,7 @@ export function useAdminRecord({ id, path, url, fallbackFetch, onNotFound }) {
   const [record, setRecord] = useState(null);
   const [loading, setLoading] = useState(Boolean(id));
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!id) {
@@ -39,6 +41,9 @@ export function useAdminRecord({ id, path, url, fallbackFetch, onNotFound }) {
         if (!alive) return;
         setError(e.message);
         onNotFound?.(e);
+        // A deleted/missing record must not render an empty edit form that
+        // looks saveable: send the user back to the list instead.
+        if (e?.status === 404 && path) navigate(path, { replace: true });
       })
       .finally(() => {
         if (alive) setLoading(false);

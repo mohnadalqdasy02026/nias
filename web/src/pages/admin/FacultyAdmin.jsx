@@ -224,45 +224,45 @@ export function FacultyForm() {
         <AdminFormSection title="بيانات العضو">
           <div className="form-grid">
             <div className="form-field">
-              <label>الاسم بالعربية *</label>
-              <input value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
+              <label htmlFor="af-facultyadmin-1">الاسم بالعربية *</label>
+              <input id="af-facultyadmin-1" value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>الاسم بالإنجليزية</label>
-              <input value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
+              <label htmlFor="af-facultyadmin-2">الاسم بالإنجليزية</label>
+              <input id="af-facultyadmin-2" value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>الرتبة / المؤهل</label>
-              <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="مثال: دكتوراه، ماجستير، مدرس..." list="faculty-titles-list" />
+              <label htmlFor="af-facultyadmin-3">الرتبة / المؤهل</label>
+              <input id="af-facultyadmin-3" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="مثال: دكتوراه، ماجستير، مدرس..." list="faculty-titles-list" />
               <datalist id="faculty-titles-list">
                 {titles.map((t) => <option key={t} value={t} />)}
               </datalist>
             </div>
             <div className="form-field">
-              <label>التخصص</label>
-              <input value={form.specialization} onChange={(e) => setForm({ ...form, specialization: e.target.value })} />
+              <label htmlFor="af-facultyadmin-4">التخصص</label>
+              <input id="af-facultyadmin-4" value={form.specialization} onChange={(e) => setForm({ ...form, specialization: e.target.value })} />
             </div>
             <div className="form-field">
-              <label>الفرع</label>
-              <select value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })}>
+              <label htmlFor="af-facultyadmin-5">الفرع</label>
+              <select id="af-facultyadmin-5" value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })}>
                 <option value="">غير محدد</option>
                 {refs.branches.map((b) => <option key={b.id} value={b.id}>{b.name_ar}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>القسم</label>
-              <select value={form.department_id} onChange={(e) => setForm({ ...form, department_id: e.target.value })}>
+              <label htmlFor="af-facultyadmin-6">القسم</label>
+              <select id="af-facultyadmin-6" value={form.department_id} onChange={(e) => setForm({ ...form, department_id: e.target.value })}>
                 <option value="">غير محدد</option>
                 {refs.departments.map((d) => <option key={d.id} value={d.id}>{d.name_ar}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>البريد الإلكتروني</label>
-              <input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} dir="ltr" type="email" />
+              <label htmlFor="af-facultyadmin-7">البريد الإلكتروني</label>
+              <input id="af-facultyadmin-7" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} dir="ltr" type="email" />
             </div>
             <div className="form-field">
-              <label>رقم الجوال</label>
-              <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} dir="ltr" />
+              <label htmlFor="af-facultyadmin-8">رقم الجوال</label>
+              <input id="af-facultyadmin-8" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} dir="ltr" />
             </div>
           </div>
         </AdminFormSection>
@@ -285,8 +285,8 @@ export function FacultyForm() {
               </label>
             </div>
             <div className="form-field">
-              <label>الحالة</label>
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <label htmlFor="af-facultyadmin-9">الحالة</label>
+              <select id="af-facultyadmin-9" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 <option value="active">نشط</option>
                 <option value="inactive">غير نشط</option>
               </select>

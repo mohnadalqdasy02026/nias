@@ -196,12 +196,12 @@ export function DownloadForm() {
         <AdminFormSection title="بيانات الملف">
           <div className="form-grid">
             <div className="form-field">
-              <label>العنوان *</label>
-              <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
+              <label htmlFor="af-downloadsadmin-1">العنوان *</label>
+              <input id="af-downloadsadmin-1" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>التصنيف</label>
-              <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+              <label htmlFor="af-downloadsadmin-2">التصنيف</label>
+              <select id="af-downloadsadmin-2" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
                 <option value="">بدون تصنيف</option>
                 {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>{v}</option>

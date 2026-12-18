@@ -105,15 +105,23 @@ export default function SmartAssistant() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, typing, open]);
 
-  // Close when clicking/tapping anywhere outside the assistant (panel or toggle).
+  // Close when clicking/tapping anywhere outside the assistant (panel or
+  // toggle), and close on Escape with focus back on the toggle button.
   useEffect(() => {
     if (!open) return undefined;
     const onPointerDown = (e) => {
       const root = rootRef.current;
       if (root && !root.contains(e.target)) setOpen(false);
     };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
     document.addEventListener('pointerdown', onPointerDown);
-    return () => document.removeEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -349,7 +357,7 @@ export default function SmartAssistant() {
             <button type="button" className="smart-assistant-close" aria-label="إغلاق المساعد" onClick={() => setOpen(false)}>×</button>
           </div>
 
-          <div className="smart-assistant-body" ref={bodyRef}>
+          <div className="smart-assistant-body" ref={bodyRef} role="log" aria-live="polite">
             {messages.map((m, i) => (
               <div key={i} className={`smart-msg smart-msg--${m.role}`}>
                 {m.role === 'bot' ? (

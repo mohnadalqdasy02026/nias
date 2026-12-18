@@ -257,20 +257,20 @@ export function PageForm() {
         <AdminFormSection title="بيانات الصفحة">
           <div className="form-grid">
             <div className="form-field">
-              <label>Slug (معرّف الرابط)</label>
-              <input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} required dir="ltr" />
+              <label htmlFor="af-pagesadmin-1">Slug (معرّف الرابط)</label>
+              <input id="af-pagesadmin-1" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} required dir="ltr" />
             </div>
             <div className="form-field">
-              <label>العنوان (عربي) *</label>
-              <input value={form.title_ar} onChange={(e) => setForm({ ...form, title_ar: e.target.value })} required />
+              <label htmlFor="af-pagesadmin-2">العنوان (عربي) *</label>
+              <input id="af-pagesadmin-2" value={form.title_ar} onChange={(e) => setForm({ ...form, title_ar: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>العنوان (إنجليزي)</label>
-              <input value={form.title_en} onChange={(e) => setForm({ ...form, title_en: e.target.value })} dir="ltr" />
+              <label htmlFor="af-pagesadmin-3">العنوان (إنجليزي)</label>
+              <input id="af-pagesadmin-3" value={form.title_en} onChange={(e) => setForm({ ...form, title_en: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>الحالة</label>
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <label htmlFor="af-pagesadmin-4">الحالة</label>
+              <select id="af-pagesadmin-4" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 <option value="draft">مسودة</option>
                 <option value="published">منشور</option>
                 <option value="archived">مؤرشف</option>

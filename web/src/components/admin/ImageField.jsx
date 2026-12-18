@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { api } from '../../api/client.js';
 
 const MAX_IMAGE_WIDTH = 1280;
@@ -93,9 +93,10 @@ export function ImageField({
 }) {
   const isSquare = shape === 'square';
   const busy = upload.busyKey === fieldKey;
+  const fieldId = useId();
   return (
     <div className="form-field form-field--full">
-      <label>{label}</label>
+      <label htmlFor={fieldId}>{label}</label>
       <div className="course-image-picker">
         <div className={isSquare ? 'dean-image-preview' : 'course-image-preview'}>
           {value ? (
@@ -106,6 +107,7 @@ export function ImageField({
         </div>
         <div className="course-image-actions">
           <button
+            id={fieldId}
             type="button"
             className="btn btn-outline btn-sm"
             onClick={upload.pick(fieldKey)}

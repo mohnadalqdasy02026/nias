@@ -275,35 +275,35 @@ export function UserForm() {
         <AdminFormSection title="بيانات الحساب">
           <div className="form-grid">
             <div className="form-field">
-              <label>الاسم بالعربية *</label>
-              <input value={form.full_name_ar} onChange={(e) => setForm({ ...form, full_name_ar: e.target.value })} required />
+              <label htmlFor="af-usersadmin-1">الاسم بالعربية *</label>
+              <input id="af-usersadmin-1" value={form.full_name_ar} onChange={(e) => setForm({ ...form, full_name_ar: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>الاسم بالإنجليزية</label>
-              <input value={form.full_name_en} onChange={(e) => setForm({ ...form, full_name_en: e.target.value })} dir="ltr" />
+              <label htmlFor="af-usersadmin-2">الاسم بالإنجليزية</label>
+              <input id="af-usersadmin-2" value={form.full_name_en} onChange={(e) => setForm({ ...form, full_name_en: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>البريد الإلكتروني</label>
-              <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} dir="ltr" />
+              <label htmlFor="af-usersadmin-3">البريد الإلكتروني</label>
+              <input id="af-usersadmin-3" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>رقم الجوال</label>
-              <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} dir="ltr" />
+              <label htmlFor="af-usersadmin-4">رقم الجوال</label>
+              <input id="af-usersadmin-4" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>{isEdit ? 'كلمة مرور جديدة (اختياري)' : 'كلمة المرور *'}</label>
-              <input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} dir="ltr" minLength={8} required={!isEdit} />
+              <label htmlFor="af-usersadmin-5">{isEdit ? 'كلمة مرور جديدة (اختياري)' : 'كلمة المرور *'}</label>
+              <input id="af-usersadmin-5" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} dir="ltr" minLength={8} required={!isEdit} />
             </div>
             <div className="form-field">
-              <label>الحالة</label>
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <label htmlFor="af-usersadmin-6">الحالة</label>
+              <select id="af-usersadmin-6" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 <option value="active">نشط</option>
                 <option value="banned">محظور</option>
               </select>
             </div>
             <div className="form-field">
-              <label>الفرع</label>
-              <select value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })}>
+              <label htmlFor="af-usersadmin-7">الفرع</label>
+              <select id="af-usersadmin-7" value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })}>
                 <option value="">بدون فرع</option>
                 {branches.map((b) => <option key={b.id} value={b.id}>{branchLabel(b.name_ar) ?? b.name_ar}</option>)}
               </select>

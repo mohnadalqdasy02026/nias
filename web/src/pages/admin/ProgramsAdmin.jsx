@@ -227,36 +227,36 @@ export function ProgramForm() {
         <AdminFormSection title="بيانات البرنامج">
           <div className="form-grid">
             <div className="form-field">
-              <label>الاسم بالعربية *</label>
-              <input value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
+              <label htmlFor="af-programsadmin-1">الاسم بالعربية *</label>
+              <input id="af-programsadmin-1" value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>الاسم بالإنجليزية</label>
-              <input value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
+              <label htmlFor="af-programsadmin-2">الاسم بالإنجليزية</label>
+              <input id="af-programsadmin-2" value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>نوع البرنامج *</label>
-              <select value={form.program_type} onChange={(e) => setForm({ ...form, program_type: e.target.value })}>
+              <label htmlFor="af-programsadmin-3">نوع البرنامج *</label>
+              <select id="af-programsadmin-3" value={form.program_type} onChange={(e) => setForm({ ...form, program_type: e.target.value })}>
                 {PROGRAM_TYPES.map((t) => <option key={t} value={t}>{typeLabel[t]}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>الفرع *</label>
-              <select value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })} required>
+              <label htmlFor="af-programsadmin-4">الفرع *</label>
+              <select id="af-programsadmin-4" value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })} required>
                 <option value="">اختر الفرع</option>
                 {refs.branches.map((b) => <option key={b.id} value={b.id}>{b.name_ar}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>الكلية</label>
-              <select value={form.college_id} onChange={(e) => setForm({ ...form, college_id: e.target.value, department_id: '' })}>
+              <label htmlFor="af-programsadmin-5">الكلية</label>
+              <select id="af-programsadmin-5" value={form.college_id} onChange={(e) => setForm({ ...form, college_id: e.target.value, department_id: '' })}>
                 <option value="">بدون كلية</option>
                 {refs.colleges.map((c) => <option key={c.id} value={c.id}>{c.name_ar}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>القسم</label>
-              <select value={form.department_id} onChange={(e) => setForm({ ...form, department_id: e.target.value })} disabled={!form.college_id}>
+              <label htmlFor="af-programsadmin-6">القسم</label>
+              <select id="af-programsadmin-6" value={form.department_id} onChange={(e) => setForm({ ...form, department_id: e.target.value })} disabled={!form.college_id}>
                 <option value="">بدون قسم</option>
                 {availableDepts.map((d) => <option key={d.id} value={d.id}>{d.name_ar}</option>)}
               </select>
@@ -299,8 +299,8 @@ export function ProgramForm() {
               </label>
             </div>
             <div className="form-field">
-              <label>الحالة</label>
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <label htmlFor="af-programsadmin-7">الحالة</label>
+              <select id="af-programsadmin-7" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 <option value="active">نشط</option>
                 <option value="inactive">غير نشط</option>
               </select>

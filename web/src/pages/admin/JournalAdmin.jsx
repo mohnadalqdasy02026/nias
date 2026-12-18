@@ -215,20 +215,20 @@ export function JournalForm() {
         <AdminFormSection title="بيانات العدد">
           <div className="form-grid">
             <div className="form-field">
-              <label>عنوان العدد *</label>
-              <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
+              <label htmlFor="af-journaladmin-1">عنوان العدد *</label>
+              <input id="af-journaladmin-1" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>رقم العدد</label>
-              <input value={form.issue_number} onChange={(e) => setForm({ ...form, issue_number: e.target.value })} placeholder="مثال: العدد العاشر" />
+              <label htmlFor="af-journaladmin-2">رقم العدد</label>
+              <input id="af-journaladmin-2" value={form.issue_number} onChange={(e) => setForm({ ...form, issue_number: e.target.value })} placeholder="مثال: العدد العاشر" />
             </div>
             <div className="form-field">
-              <label>تاريخ النشر</label>
-              <input type="date" dir="ltr" value={form.published_at} onChange={(e) => setForm({ ...form, published_at: e.target.value })} />
+              <label htmlFor="af-journaladmin-3">تاريخ النشر</label>
+              <input id="af-journaladmin-3" type="date" dir="ltr" value={form.published_at} onChange={(e) => setForm({ ...form, published_at: e.target.value })} />
             </div>
             <div className="form-field">
-              <label>الحالة</label>
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <label htmlFor="af-journaladmin-4">الحالة</label>
+              <select id="af-journaladmin-4" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 {Object.entries(STATUS_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>{v}</option>
                 ))}

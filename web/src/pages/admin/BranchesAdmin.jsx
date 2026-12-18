@@ -191,12 +191,12 @@ export function BranchForm() {
         <AdminFormSection title="بيانات الفرع">
           <div className="form-grid">
             <div className="form-field">
-              <label>اسم الفرع بالعربية *</label>
-              <input value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
+              <label htmlFor="af-branchesadmin-1">اسم الفرع بالعربية *</label>
+              <input id="af-branchesadmin-1" value={form.name_ar} onChange={(e) => setForm({ ...form, name_ar: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>اسم الفرع بالإنجليزية</label>
-              <input value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
+              <label htmlFor="af-branchesadmin-2">اسم الفرع بالإنجليزية</label>
+              <input id="af-branchesadmin-2" value={form.name_en} onChange={(e) => setForm({ ...form, name_en: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field form-field--full">
               <label className="checkbox-line">
@@ -205,16 +205,16 @@ export function BranchForm() {
               </label>
             </div>
             <div className="form-field">
-              <label>الهاتف</label>
-              <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} dir="ltr" />
+              <label htmlFor="af-branchesadmin-3">الهاتف</label>
+              <input id="af-branchesadmin-3" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>خط الطول (Longitude)</label>
-              <input value={form.longitude} onChange={(e) => setForm({ ...form, longitude: e.target.value })} dir="ltr" placeholder="مثال: 44.2011" />
+              <label htmlFor="af-branchesadmin-4">خط الطول (Longitude)</label>
+              <input id="af-branchesadmin-4" value={form.longitude} onChange={(e) => setForm({ ...form, longitude: e.target.value })} dir="ltr" placeholder="مثال: 44.2011" />
             </div>
             <div className="form-field">
-              <label>خط العرض (Latitude)</label>
-              <input value={form.latitude} onChange={(e) => setForm({ ...form, latitude: e.target.value })} dir="ltr" placeholder="مثال: 15.3694" />
+              <label htmlFor="af-branchesadmin-5">خط العرض (Latitude)</label>
+              <input id="af-branchesadmin-5" value={form.latitude} onChange={(e) => setForm({ ...form, latitude: e.target.value })} dir="ltr" placeholder="مثال: 15.3694" />
             </div>
             <div className="form-field form-field--full">
               <label>موقع الفرع على الخريطة</label>
@@ -251,12 +251,12 @@ export function BranchForm() {
         <AdminFormSection title={form.is_headquarters ? 'عميد المعهد الوطني' : 'مدير الفرع'}>
           <div className="form-grid">
             <div className="form-field">
-              <label>{form.is_headquarters ? 'عميد المعهد الوطني (عربي)' : 'مدير الفرع (عربي)'}</label>
-              <input value={form.dean_name_ar} onChange={(e) => setForm({ ...form, dean_name_ar: e.target.value })} />
+              <label htmlFor="af-branchesadmin-6">{form.is_headquarters ? 'عميد المعهد الوطني (عربي)' : 'مدير الفرع (عربي)'}</label>
+              <input id="af-branchesadmin-6" value={form.dean_name_ar} onChange={(e) => setForm({ ...form, dean_name_ar: e.target.value })} />
             </div>
             <div className="form-field">
-              <label>{form.is_headquarters ? 'عميد المعهد الوطني (إنجليزي)' : 'مدير الفرع (إنجليزي)'}</label>
-              <input value={form.dean_name_en} onChange={(e) => setForm({ ...form, dean_name_en: e.target.value })} dir="ltr" />
+              <label htmlFor="af-branchesadmin-7">{form.is_headquarters ? 'عميد المعهد الوطني (إنجليزي)' : 'مدير الفرع (إنجليزي)'}</label>
+              <input id="af-branchesadmin-7" value={form.dean_name_en} onChange={(e) => setForm({ ...form, dean_name_en: e.target.value })} dir="ltr" />
             </div>
             <ImageField
               label={form.is_headquarters ? 'صورة العميد' : 'صورة مدير الفرع'}

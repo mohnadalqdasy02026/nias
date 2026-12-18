@@ -220,32 +220,32 @@ export function NewsForm() {
               <input value={form.title_ar} onChange={(e) => setForm({ ...form, title_ar: e.target.value })} required />
             </div>
             <div className="form-field">
-              <label>العنوان (إنجليزي)</label>
-              <input value={form.title_en ?? ''} onChange={(e) => setForm({ ...form, title_en: e.target.value })} dir="ltr" />
+              <label htmlFor="af-newsadmin-1">العنوان (إنجليزي)</label>
+              <input id="af-newsadmin-1" value={form.title_en ?? ''} onChange={(e) => setForm({ ...form, title_en: e.target.value })} dir="ltr" />
             </div>
             <div className="form-field">
-              <label>التصنيف</label>
-              <select value={form.category_id} onChange={(e) => setForm({ ...form, category_id: e.target.value })}>
+              <label htmlFor="af-newsadmin-2">التصنيف</label>
+              <select id="af-newsadmin-2" value={form.category_id} onChange={(e) => setForm({ ...form, category_id: e.target.value })}>
                 <option value="">بدون تصنيف</option>
                 {categories.map((c) => <option key={c.id} value={c.id}>{c.name_ar}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>الفرع *</label>
-              <select value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })} required>
+              <label htmlFor="af-newsadmin-3">الفرع *</label>
+              <select id="af-newsadmin-3" value={form.branch_id} onChange={(e) => setForm({ ...form, branch_id: e.target.value })} required>
                 <option value="">اختر الفرع</option>
                 {branches.map((b) => <option key={b.id} value={b.id}>{branchLabel(b.name_ar) ?? b.name_ar}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>النوع</label>
-              <select value={form.content_type} onChange={(e) => setForm({ ...form, content_type: e.target.value })}>
+              <label htmlFor="af-newsadmin-4">النوع</label>
+              <select id="af-newsadmin-4" value={form.content_type} onChange={(e) => setForm({ ...form, content_type: e.target.value })}>
                 {Object.entries(typeLabel).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
               </select>
             </div>
             <div className="form-field">
-              <label>الحالة</label>
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <label htmlFor="af-newsadmin-5">الحالة</label>
+              <select id="af-newsadmin-5" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 <option value="draft">مسودة</option>
                 <option value="published">منشور</option>
                 <option value="archived">مؤرشف</option>

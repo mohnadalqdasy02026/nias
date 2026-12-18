@@ -29,8 +29,32 @@ export default function AdminLayout() {
     return () => window.removeEventListener('keydown', onKey);
   }, [sidebarOpen]);
 
+  // Warn before a reload/close would throw away edits in an admin form.
+  // Re-armed on every route change so navigating between screens resets it.
+  useEffect(() => {
+    let dirty = false;
+    const markDirty = () => { dirty = true; };
+    const clearDirty = () => { dirty = false; };
+    const onBeforeUnload = (e) => {
+      if (!dirty) return;
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    document.addEventListener('input', markDirty, true);
+    document.addEventListener('change', markDirty, true);
+    document.addEventListener('submit', clearDirty, true);
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      document.removeEventListener('input', markDirty, true);
+      document.removeEventListener('change', markDirty, true);
+      document.removeEventListener('submit', clearDirty, true);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }, [location.pathname]);
+
   return (
     <div className="admin-shell">
+      <a className="skip-link" href="#admin-main-content">تخطى إلى المحتوى</a>
       <div
         className={`admin-sidebar-overlay${sidebarOpen ? ' is-open' : ''}`}
         onClick={() => setSidebarOpen(false)}
@@ -93,7 +117,7 @@ export default function AdminLayout() {
           </div>
         </header>
 
-        <main className="admin-content">
+        <main className="admin-content" id="admin-main-content">
           <div className="page-enter" key={location.pathname}>
             <Outlet />
           </div>

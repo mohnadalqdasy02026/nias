@@ -153,6 +153,22 @@ function Header() {
     setTrainingOpen(false);
   };
 
+  // Mobile drawer keyboard behavior: Escape closes it and focus returns to
+  // the toggle button; while open, focus moves into the drawer. The drawer is
+  // also made unfocusable while closed (visibility) in pages.css.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    navRef.current?.querySelector('a, button')?.focus();
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+
   return (
     <header className="site-header" ref={headerRef}>
       <a className="skip-link" href="#main-content">تخطى إلى المحتوى</a>
