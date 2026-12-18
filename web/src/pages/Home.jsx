@@ -208,6 +208,21 @@ export default function Home() {
 
   const heroImages = heroImagesFrom(home);
 
+  // One program per college so the home page features every academic unit
+  // (the raw list is ordered by id, so the first three were all from the
+  // graduate-studies college).
+  const featuredPrograms = (() => {
+    const byCollege = new Map();
+    for (const p of programs) {
+      const key = p.college_id ?? 'other';
+      if (!byCollege.has(key)) byCollege.set(key, p);
+    }
+    return [...byCollege.entries()]
+      .sort(([a], [b]) => String(a).localeCompare(String(b), undefined, { numeric: true }))
+      .map(([, p]) => p)
+      .slice(0, 4);
+  })();
+
   useEffect(() => {
     if (heroImages.length < 2) return;
     const timer = setInterval(() => {
@@ -363,7 +378,7 @@ export default function Home() {
         <div className="container">
           <SectionHeading title={home.programs_title || 'البرامج الأكاديمية'} subtitle={home.programs_subtitle || 'برامجنا المتاحة للتسجيل'} to="/programs" linkText={home.programs_link || 'عرض جميع البرامج'} />
           <div className="programs-results">
-            {programs.slice(0, 3).map((p) => (
+            {featuredPrograms.map((p) => (
               <article key={p.id} className={`program-card program-card--${p.program_type}`}>
                 <div className="program-card-cover">
                   <img src={programCoverFor(settings?.images, p.program_type)} alt={p.name_ar ?? p.name_en} loading="lazy" />
