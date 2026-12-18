@@ -293,6 +293,32 @@ function Footer() {
     contact.social_youtube && { key: 'youtube', label: 'يوتيوب', href: contact.social_youtube, path: 'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8l5.2 3.2L10 15.2z' },
   ].filter(Boolean);
 
+  // CSS animations can be suppressed by some embedded browsers (duration
+  // forced to ~0), so the credit marquee is driven by rAF instead: the track
+  // holds 4 identical copies and shifts by one copy pitch for a seamless
+  // rightward loop (rightward = reading order in RTL).
+  const tickerRef = useRef(null);
+  useEffect(() => {
+    const el = tickerRef.current;
+    if (!el) return undefined;
+    let raf = 0;
+    let last = performance.now();
+    let offset = 0;
+    const speed = 28; // px per second
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      const pitch = el.scrollWidth / 4;
+      if (pitch > 40) {
+        offset = (offset + speed * dt) % pitch;
+        el.style.transform = `translateX(${offset}px)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <footer className="site-footer">
       <div className="container">
@@ -327,7 +353,7 @@ function Footer() {
       {/* Seamless marquee: the credit line is repeated 4x and the track moves
           exactly one copy per cycle, so the loop has no jump or blank gap. */}
       <div className="footer-ticker" aria-hidden="true">
-        <div className="footer-ticker-track">
+        <div className="footer-ticker-track" ref={tickerRef}>
           {[0, 1, 2, 3].map((i) => (
             <span key={i}>
               {contact.footer_credits ||

@@ -4096,22 +4096,13 @@ code {
   padding: 12px 0;
   font-size: 0.9rem;
   color: #dbe5e0;
-  animation: footer-ticker-move 35s linear infinite;
   will-change: transform;
 }
 
-/* The track holds 4 identical copies; shifting it by exactly one copy (25%)
-   lands on a pixel-identical frame, giving a seamless rightward loop
-   (rightward = reading order in RTL). */
-@keyframes footer-ticker-move {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(25%);
-  }
-}
-
+/* The track holds 4 identical copies; it is shifted by one copy pitch with
+   requestAnimationFrame (see PublicLayout.jsx), which lands on a
+   pixel-identical frame for a seamless rightward loop. CSS animations are
+   avoided here because some embedded browsers suppress them entirely. */
 .footer-ticker-track span {
   font-weight: 600;
   padding-inline-start: 3rem;
